@@ -39,11 +39,9 @@ Editing, talk pages, page history, the mobile site.
 
 ## Tasks
 
-Open only the one you need. No effect listed? That is not a promise that it is safe: judge by what the steps do.
-
 | Task | Effect | File |
 |---|---|---|
-| Read about a topic |  | [tasks/read-topic.md](tasks/read-topic.md) |
-| Get the key facts |  | [tasks/get-key-facts.md](tasks/get-key-facts.md) |
-| Read one section |  | [tasks/read-one-section.md](tasks/read-one-section.md) |
-| Same article in another language |  | [tasks/switch-language.md](tasks/switch-language.md) |
+| Read about a topic | only looks | [tasks/read-topic.md](tasks/read-topic.md) |
+| Get the key facts | only looks | [tasks/get-key-facts.md](tasks/get-key-facts.md) |
+| Read one section | only looks | [tasks/read-one-section.md](tasks/read-one-section.md) |
+| Same article in another language | only looks | [tasks/switch-language.md](tasks/switch-language.md) |
