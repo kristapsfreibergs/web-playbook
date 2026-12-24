@@ -1,38 +1,29 @@
 # Find an office and its opening hours
 
-service-public.gouv.fr · 3 commands: open, read, close · checked 2026-12-24, 2 jobs · traps: [map](../map.md)
+service-public.gouv.fr · 2 commands: run, close · checked 2026-12-24, 4 jobs with earlier versions, last fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/spannuaire" n ".js")}' FILE`
-- **Open the search:** `open "https://lannuaire.service-public.gouv.fr/recherche?whoWhat=mairie&where=44600&onlyOrganismes=on" | head -1` (`head` keeps only the tab ID; leave it out on Windows)
+- **The search address:** `https://lannuaire.service-public.gouv.fr/recherche?whoWhat=mairie&where=44600&onlyOrganismes=on`
   - `where`: a postcode (best), a town, or a département for the whole area
   - `whoWhat`: town hall `mairie`, help with any paperwork `france services`, family benefits `caf`, health insurance `cpam`, jobs `france travail`, income tax `impôts particuliers`, residence permits and other state papers `préfecture`, police `commissariat` in cities and `gendarmerie` elsewhere, free legal advice `point-justice`, courts `tribunal judiciaire` or `conseil de prud'hommes` (work disputes): these three only with a département, plus `name` for the town
-- **Read everything in one go:** `js TAB "Q = {name: 'saint-nazaire', also: ['cpam', 'commissariat']}; $(cat ~/.cdp/spannuaire1.js)"`
-  - `name` = only offices with these words in the name or address; the town hall next door can be nearer than the town's own. `'briec|le conquet'` = either. Leave it out for "the nearest"
-  - `also` = more kinds of office in the same place, each opened too (two more pages each: 2 more kinds at most, and only what the user needs)
-  - Without `n` it opens the nearest office of each kind and lists the next ones with address and distance. That is enough for "the nearest". Every extra office is one more page: `n: 3` = three of every kind, `n: 0` = only the list, all 20 rows (otherwise the first 8), `pick: [4, 7]` = these numbers from the list, `access: true` = wheelchair access
-  - Another place (such as the département for a court) is a second search: `nav TAB ADDRESS`, then the same command
-  - It keeps 3 seconds between pages and loads 6 pages at most per command; it says what it left out. It prints all the site says about hours, contact and access: "not known" means the site has nothing, so don't open the office again to check
-- **More offices?** The command reads the first 20. Next 20: the same address with `&page=2`
-- **Read the notes behind the hours:** an office can be open only by appointment (`sur rendez-vous`), or its team can be in another town that day (`permanences`, or a travelling bus: `itinérant`)
-- **Tell the user:** name, address, phone, opening hours, the days with no hours listed, those notes, and the date of the last change
+- **Search and read:** `run service-public.gouv.fr/find-office new "ADDRESS" "Q = {name: 'saint-nazaire', also: ['cpam', 'commissariat'], day: '2026-12-29'}"`. All optional:
+  - `name`: only offices with these words in name or address; the town hall next door can be nearer than the town's own. `'briec|le conquet'` = either. Leave it out for "the nearest"
+  - `also`: up to 2 more kinds in the same place, each opened too
+  - `day`: one date or a list: that day's hours, and whether it is a public holiday
+  - `access: true`: wheelchair access
+  - `n: 3` = open three of each kind (normally only the nearest), `n: 0` = only the list, `pick: [4, 7]` = these numbers from the list
+  - Limit: 6 pages per command, 3 seconds apart. It says what it left out
+- **More from the same tab:** `-` instead of the address, other options. Another place: `TAB` and the new address. Next 20 offices: `&page=2`
+- **Enough:** one search prints all the site says about hours, contact, appointment and access. "The page says nothing" is the full answer: don't open the office again
+  - Worth one more: a court (search the département), or which office is responsible for a home (see `NEXT` in the result)
+- **Read the notes behind the hours:** only by appointment (`sur rendez-vous`), or the team is in another town that day (`permanences`, or a travelling bus: `itinérant`)
+- **Tell the user:** name, address, phone, opening hours, the days with no hours listed, those notes, appointment or that the page doesn't say, public holidays near the visit, the date of the last change and the link
 
-```js
-(async Q => { const t0 = performance.now(), $$ = (s, e = document) => [...e.querySelectorAll(s)], nap = ms => new Promise(r => setTimeout(r, ms)), plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), one = s => (s || "").replace(/\s+/g, " ").trim(), BLOCK = /^(BR|LI|P|DIV|UL|H3|SECTION)$/;
-const raw = e => e.nodeType == 3 ? e.data : e.nodeType != 1 ? "" : e.matches(".sp-icon[title]") ? e.title + ": " : e.matches("svg, script, style, .fr-sr-only, .rs_skip") ? "" : [...e.childNodes].map(raw).join("") + (BLOCK.test(e.tagName) ? " ; " : ""), T = e => e ? one(raw(e)).replace(/( ?; ?)+/g, " ; ").replace(/^ ?; | ?; ?$/g, "") : "";
-let pages = 0; const load = async u => { pages++; await nap(3000 - performance.now() + (window.lastPage || 0)); const a = await fetch(u); window.lastPage = performance.now(); if (!a.ok) throw `PAGE FAILED (${a.status}), stop using the site: ${u}`; return new DOMParser().parseFromString(await a.text(), "text/html") };
-const D = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"], missing = t => { const on = new Set(); for (const l of t.split(" ; ")) { const [a] = l.split(/ ?: /), d = D.map((x, i) => [plain(a).indexOf(x), i]).filter(x => x[0] >= 0).sort((x, y) => x[0] - y[0]).map(x => x[1]); if (!/\d/.test(l.slice(a.length)) || !d.length) continue; if (/ au /.test(a) && d.length == 2) for (let k = d[0]; ; k = (k + 1) % 7) { on.add(k); if (k == d[1]) break } else d.forEach(k => on.add(k)) } return on.size ? D.filter((_, i) => !on.has(i)).join(", ") : "" };
-const office = async r => { const d = await load(r.url), sec = re => { const t = []; let e = $$("main h2", d).find(x => re.test(x.textContent)); while (e && (e = e.nextElementSibling) && e.tagName != "H2") t.push(T(e)); return t.filter(Boolean).join(" ; ") }, hours = sec(/^\s*Horaires/i), off = missing(hours);
- return `[${r.i}] ${one(d.querySelector("main h1")?.textContent)}${r.km ? " | " + r.km : ""}\n  hours: ${hours || "NOT GIVEN on the page"}${off ? `\n  no hours listed for: ${off}` : ""}${/rendez-vous|\brdv\b/i.test(one(d.querySelector("main").textContent)) ? "" : "\n  appointment: the page says nothing, neither needed nor walk-in"}\n  address: ${T(d.querySelector("[data-test=adaAddress-bloc]")).replace(/ ; /g, " ") || r.where || "NOT GIVEN on the site"}\n  contact: ${sec(/^\s*Contacts/i).replace(/ ; (Téléphone accessible|Mettre cette page|Mettre à jour cette page|En cas de difficulté à parler).*/, "")}${Q.access ? "\n  access: " + (sec(/^\s*Accessibilit/i).replace(/ ; Améliorer les informations d.accessibilité via AccèsLibre/g, "").replace(/Pas d.information disponible\..*?AccèsLibre\.?/g, "not known").replace(/None : /g, "slope length: ") || "not known") : ""}\n  ${(one(d.querySelector("main").textContent).match(/Modifié le \d+\S* \S+ \d{4}/) || ["no date"])[0]} | ${r.url}` };
-const search = async (doc, place) => { const h = one(doc.querySelector("main h1")?.textContent), used = doc.querySelector("#whereSearchFormGeoloc")?.getAttribute("value") ?? "?";
- if (!/résultat/i.test(h)) return "NOT A RESULT PAGE: " + T(doc.body).slice(0, 400);
- const all = $$("#result-search > li", doc).map((e, i) => ({ i: i + 1, km: $$(".fr-badge", e).map(x => one(x.textContent)).find(x => /km$/i.test(x)) || "", name: one(e.querySelector("h3")?.textContent), where: one($$(".sp-annuaire-result-contact .sp-text-icon", e).map(x => x.textContent).find(x => /\d{5}/.test(x))).replace(/ France$/, ""), url: e.querySelector("h3 a")?.href }));
- if (!all.length) return /aucun/i.test(h) ? `NOTHING FOUND: ${h}. Often a wrong word or place, not a real "none": use the office's name (not the errand) and a postcode` : "RESULTS NOT READ: " + h;
- if (!(parseFloat(all[0].km.replace(/\s/g, "")) < 300) && new Set(all.map(r => r.url.split("/")[3])).size > 1) return `PLACE IGNORED: these ${h} are from all over France. Search again with the name of the département in "where" (such as Finistère)`;
- const rows = all.filter(r => !Q.name || new RegExp(plain(Q.name)).test(plain(r.name + " " + r.where))), pick = Q.pick ? all.filter(r => Q.pick.includes(r.i)) : rows.slice(0, Q.n ?? 1), few = all[0].km && Q.n !== 0 ? Q.also ? 4 : 8 : 20, total = parseInt(h.replace(/\s/g, "")), law = /justice|tribunal|prud/i.test(h);
- let out = `== ${h} | place used: ${used}${plain(used) != plain(place || "") ? " | WRONG PLACE, asked for " + place : ""}\n${all.length} read (first page), ${rows.length} fit${Q.name ? " '" + Q.name + "'" + (rows.length ? "" : ", SO NONE OPENED, all shown") : ""}${!all[0].km && total > all.length ? `. ${total - all.length} MORE on the next pages, add &page=2` : ""}${law && all[0].km ? ". CAREFUL: justice offices without an address are MISSING here, search with the département" : ""}${all[0].km ? ". Nearest first, straight line" : ". No distances: this is the whole area, not sorted by distance"}\n` + (rows.length ? rows : all).slice(0, few).map(r => `[${r.i}] ${r.km} | ${r.name} | ${r.where || "no address on the site"}`).join("\n") + "\n";
- for (const r of pick.slice(0, 6)) { if (pages > 5 || performance.now() - t0 > 70000) { out += `\n[${r.i}] NOT OPENED, limit of 6 pages per command: use pick`; continue } out += "\n" + await office(r) } return out };
-for (let i = 0; i < 60 && !document.querySelector("main h1"); i++) await nap(250); const res = [], here = new URL(location.href), place = here.searchParams.get("where");
-try { res.push(await search(document, place)); for (const w of Q.also || []) { if (pages > 4 || performance.now() - t0 > 60000) { res.push(`NOT DONE, limit of 6 pages per command: ${w}. Open it as its own search`); continue } res.push(await search(await load(here.pathname + "?" + new URLSearchParams({ whoWhat: w, where: place, onlyOrganismes: "on" })), place)) } } catch (e) { res.push(String(e)) }
-return res.join("\n\n") })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [find-office-1.js](find-office-1.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/service-public.gouv.fr/tasks/find-office-1.js > ~/.cdp/spannuaire1.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/spannuaire1.js)"`. `Q` as in the `run` line

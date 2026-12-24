@@ -1,42 +1,30 @@
 # Read a guide: rights, papers, costs, time limits
 
-service-public.gouv.fr · 3 commands: open, read, close · checked 2026-12-24, 2 jobs · traps: [map](../map.md)
+service-public.gouv.fr · 2 commands: run, close · checked 2026-12-24, 5 jobs with earlier versions, last fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/spguide" n ".js")}' FILE`
-- **Search with 2 to 4 French words:** `open "https://www.service-public.gouv.fr/particuliers/recherche-generale?keyword=renouvellement+carte+identité+majeur" | head -1` (`head` keeps only the tab ID; leave it out on Windows). Name the matter itself; extra words such as "mairie" or "documents" bring wrong guides
-- **Read the best guide,** at once: `js TAB "Q = {case: 'moins de 5 ans'}; $(cat ~/.cdp/spguide1.js)"`
-  - It lists 12 results and reads the guide whose title fits the search words best, with all folded steps. Wrong guide? `title: 'secteur privé'` = words from the right title, or `guide: 'F21089'` = its code
-  - `case` = French words from the user's case; `|` means "or" (`'locataire|non-allocataire'`). Other cases show as `{CASE NOT OPENED: ...}`. Read those names: one may fit better. Cases can sit inside each other: name the outer one too (`'commune de métropole|en ligne'`)
-  - `part: 'documents'` = only the steps with these words in their title. Long guides stop at about 7000 characters and name the steps left out
-  - `list: true` = only the results
-- **Then the side pages that matter,** in one more command from the same tab: `Q = {guide: ['F32303', 'F14807'], case: '...'}`, 6 at most. Codes stand behind links and under "related questions". Look for exceptions, accepted proofs, and "is it still valid?"
-- It keeps 3 seconds between pages. Everything in the opened steps is printed, so don't open the page again
-- **Online form or appointment** (codes with `R`): give the user the address `https://www.service-public.gouv.fr/particuliers/vosdroits/CODE`. Only the user opens and fills it in
-- **An office too?** Same tab: `nav TAB` to the directory search in [find-office](find-office.md)
-- **Tell the user:** what to bring, cost, time limits, who can do it and where, exceptions that could change the answer, the "Vérifié" date, the link, and that the office decides
+- **The search address:** `https://www.service-public.gouv.fr/particuliers/recherche-generale?keyword=renouvellement+carte+identité+majeur`
+  - Only French words work: translate first. The matter in 1 to 3 words (`pacs`, `aide juridictionnelle`, `échange permis européen`). Words such as "documents", "délai" or "mairie" bring wrong guides
+- **Search and read:** `run service-public.gouv.fr/read-guide new "ADDRESS" "Q = {case: 'moins de 5 ans|locataire'}"`. All optional:
+  - `case`: French words from the names of the user's cases (nationality, age, married, home), `|` = or. Prints only these cases; the others show as `{CASE NOT OPENED: names}`. Read those names, one may fit better. "Cas général" opens by itself if you name no other
+  - `part: 'documents|délai'`: only the steps with these words in the title, else the step that uses them most. Long guides leave out steps and name them
+  - `title: 'secteur privé'` or `guide: 'F21089'`: another guide. `list: true`: only the 12 results
+- Clear best title: the guide is printed. **`NOT SURE WHICH GUIDE`:** you get the outline of the best; take it or another code from the list
+- **More from the same tab:** `run service-public.gouv.fr/read-guide TAB - "Q = {guide: ['F32303', 'F14807'], case: '...'}"`, 6 at most. A guide already read costs no new page
+- **Which office is responsible for a home:** the result says so if the guide can tell. Then `run service-public.gouv.fr/read-guide#2 TAB "https://www.service-public.gouv.fr/particuliers/vosdroits/CODE" "Q = {town: '74000'}"`. It fills in the guide's own town form and prints offices, hours, phone. Several towns share a postcode? Add `name: 'Annecy'`; several forms: `office: 'mairie'`
+- **Enough:** one guide with the right `case` answers papers, cost, time limits, where and how.
+  - ONE more command is worth it when the answer hangs on it: which proofs count, how long something stays valid, an exception that fits the user, or a last date that must be right (compare a second guide)
+  - The result ends with `NEXT`: ready commands, each with the question it serves. Run those that fit, all codes in one command, then stop
+  - `DEPENDS ON THE USER`: say both answers in a sentence, or ask. Don't guess the user's case
+- **Online forms** (codes with `R`): `guide: 'R1444'` prints how to send it and how long an answer takes. Give the user the address; only the user signs in and fills it in
+- **Tell the user:** what to bring, cost, time limits, who can do it and where, exceptions, what depends on facts you don't know, each guide's "Vérifié" date and link, and that the office decides. No legal advice beyond the page
 
-```js
-(async Q => { const $$ = (s, e = document) => [...e.querySelectorAll(s)], nap = ms => new Promise(r => setTimeout(r, ms)), plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").toLowerCase(), one = s => (s || "").replace(/\s+/g, " ").trim(), rx = s => s && new RegExp(plain(s)), hit = (r, s) => !!r && r.test(plain(s)), MAX = Q.max || 7000;
-const SKIP = "svg, script, style, button, form, .fr-sr-only, .fr-tooltip, .fr-tabs__list, .fr-modal, [data-test=infographie-card], [data-test=ou-s-informer]", BLOCK = /^(BR|LI|P|DIV|UL|OL|H\d|SECTION|TR|CAPTION)$/, tidy = s => one(s).replace(/( ?; ?)+/g, " ; ").replace(/^ ?; | ?; ?$/g, "").replace(/([:.,!?]) ; /g, "$1 ").replace(/( ;)? ?Besoin d.aide \? Une remarque \?.*$/, ""), code = a => (a.getAttribute("href") || "").match(/vosdroits\/([FNR]\d+)/)?.[1];
-const CASE = "[data-test=div-choice-tree-item], .fr-tabs__panel", name = e => one(e.matches(".fr-tabs__panel") ? (e.ownerDocument.querySelector(`.fr-tabs__tab[aria-controls="${e.id}"]`) || e.querySelector("h2, h3, h4, h5, h6"))?.textContent : e.querySelector("h3, h4, h5, h6")?.textContent);
-const guide = async c => { await nap(3000 - performance.now() + (window.lastPage || 0)); const a = await fetch("/particuliers/vosdroits/" + c); window.lastPage = performance.now(); if (!a.ok) throw `PAGE FAILED (${a.status}), stop using the site: ${c}`;
- const d = new DOMParser().parseFromString(await a.text(), "text/html"), m = d.querySelector("main"), body = m.querySelector("[data-test=div-content-fiche]"), title = one(m.querySelector("h1")?.textContent), date = (one(m.textContent).match(/Vérifié le \d+\S* \S+ \d{4}/) || ["no date"])[0], links = (t, n) => $$(`[data-test=${t}] a`, m).slice(0, n).map(a => `${one(a.textContent)} [${code(a) || a.href}]`).join(" ; ");
- if (!body && c[0] == "R") { $$(SKIP, m).forEach(e => e.remove()); return `== ${title} [${c}] | online form or service, the user opens it: ${location.origin}/particuliers/vosdroits/${c}\n${one($$("p, li", m).filter(e => !e.querySelector("p, li") && !e.closest("nav, .fr-breadcrumb, .fr-share")).map(e => one(e.textContent)).filter(Boolean).join(" ; ")).replace(/^.*mise à jour significativement\. ; /, "").slice(0, 1200)}` }
- if (!body) return `== ${title || c} | NO GUIDE TEXT, only a list: ` + $$("a", m).filter(code).slice(0, 40).map(a => `${one(a.textContent)} [${code(a)}]`).join(" ; ");
- const foot = new Set($$("h2", body).filter(h => /^(Qui peut m.aider|Textes de loi|Services en ligne|Questions \?|Voir aussi|Cette page|Vos remarques|Fiches pratiques par|Et aussi)/.test(one(h.textContent))).map(h => { let e = h; while (e.parentElement != body && !e.parentElement.querySelector("[data-test=contenu-texte], [data-test=div-chapter]")) e = e.parentElement; return e }));
- const want = rx(Q.case), wantPart = $$("[data-test=div-chapter]", body).length ? rx(Q.part) : null, whole = one(body.textContent).length < MAX, used = new Set(), tops = $$("[data-test=liste-de-situations] > .fr-tabs__panel", body), under = e => $$(CASE, e).some(x => hit(want, name(x)));
- const top = tops.find(x => hit(want, name(x))) || tops.find(under) || tops[0];
- const show = (e, open) => { if (e == top) { if (hit(want, name(e))) used.add(name(e)); return [true, false] } if (tops.includes(e)) return [false, false]; if (hit(want, name(e))) { used.add(name(e)); return [true, !under(e)] } const mates = [...e.parentElement.children].filter(x => x != e && x.matches(CASE)), direct = mates.some(x => hit(want, name(x))); if (under(e) && !direct) return [true, false]; const some = direct || mates.some(under); return [!some && (open || whole), open] };
- let skipParts = false; const raw = (e, open) => { if (e.nodeType == 3) return e.data; if (e.nodeType != 1 || e.matches(SKIP) || foot.has(e) || skipParts && e.matches("[data-test=div-chapter], .sp-chapter-intro")) return ""; let pre = ""; if (e.matches(CASE)) { const [on, all] = show(e, open), n = name(e); if (!on) { return tops.includes(e) ? "" : ` ; {CASE NOT OPENED: ${n}} ; ` } open = all; if (!tops.includes(e)) pre = " ; CASE " + (e.matches(".fr-tabs__panel") ? n + ": " : "") } const own = [...e.childNodes].map(x => raw(x, open)).join(""), l = e.tagName == "A" && code(e); return pre + own + (l && own.trim() ? ` [${l}]` : "") + (/^T[DH]$/.test(e.tagName) ? " | " : BLOCK.test(e.tagName) ? " ; " : "") };
- const root = top || body, parts = $$("[data-test=div-chapter]", root).filter(x => !x.parentElement.closest("[data-test=div-chapter]")), general = () => { skipParts = true; const t = tidy(raw(root, false)); skipParts = false; return t }, text = parts.length ? [{ t: "General", s: general() }, ...parts.map(p => ({ t: one(p.querySelector(".fiche-item-title, h2, h3, h4")?.textContent).replace(/^\d+/, "$& "), s: tidy(raw(p.querySelector(".fiche-item-content") || p, false)) }))].filter(p => p.s) : [{ t: "Text", s: tidy(raw(root, false)) }];
- let left = MAX, out = `== ${title} [${c}] | ${date}${tops.length ? `\nsituation read: ${name(top)}${tops.length > 1 ? " | others: " + tops.filter(x => x != top).map(name).join(" / ") : ""}` : ""}\nintro: ${tidy(raw(m.querySelector("#intro") || d.createElement("p"), true)) || "-"}`; const rest = [];
- const only = wantPart && text.some(p => hit(wantPart, p.t)); for (const p of text) { if (only && !hit(wantPart, p.t)) { rest.push(`${p.t} (${p.s.length})`); continue } if (!only && left < MAX && p.s.length > left) { rest.push(`${p.t} (${p.s.length})`); continue } out += `\n# ${p.t}\n${p.s.slice(0, MAX)}${p.s.length > MAX ? ` … CUT, ${p.s.length - MAX} characters more: choose a case, or max: ${p.s.length + 500}` : ""}`; left -= p.s.length }
- if (want && !used.size && $$(CASE, body).length) out += `\nNO CASE FITS '${Q.case}' (compared with case names only)`; if (rest.length) out += `\nPARTS NOT PRINTED (characters): ${rest.join(" | ")}`;
- return out + `\nonline forms and services: ${links("services-en-ligne", 8) || "none"}\nrelated questions: ${links("question-reponse", 9) || "none"}` };
-for (let i = 0; i < 60 && !document.querySelector("main h1"); i++) await nap(250); const res = []; let list = [].concat(Q.guide || []);
-if (!list.length) { const all = $$("main a[href*='/vosdroits/']").filter(code).map(a => ({ t: one(a.textContent), c: code(a) })).filter(x => /\((Fiches pratiques|Démarches en ligne|Formulaires|Simulateurs|Modèles de lettres|Outils de recherche)\)$/.test(x.t)), g = all.filter(x => /Fiches pratiques/.test(x.t)); if (!/recherche-generale/.test(location.pathname)) return "NOT THE GUIDE SEARCH: " + location.href; if (!g.length) return `NO GUIDE FOUND for '${new URLSearchParams(location.search).get("keyword")}': try other French words`;
- const words = plain(new URLSearchParams(location.search).get("keyword") || "").split(/[^a-z0-9]+/).filter(w => w.length > 3), score = x => words.filter(w => plain(x.t).includes(w)).length * 2 - (x.t.includes("?") ? 3 : 0) - g.indexOf(x) - (x.c[0] == "F" ? 0 : 9), first = Q.title ? g.find(x => hit(rx(Q.title), x.t)) : g.reduce((a, b) => score(b) > score(a) ? b : a); res.push(`Search '${new URLSearchParams(location.search).get("keyword")}', site's order:\n` + all.slice(0, 12).map(x => `[${x.c}] ${x.t}`).join("\n")); if (Q.title && !first) res.push(`NO TITLE FITS '${Q.title}'`); if (first && !Q.list) list = [first.c] }
-try { for (const c of list.slice(0, 6)) res.push(await guide(c)); if (list.length > 6) res.push("NOT READ, limit of 6 pages per command: " + list.slice(6).join(", ")) } catch (e) { res.push(String(e)) }
-return res.join("\n\n") })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [read-guide-1.js](read-guide-1.js), [read-guide-2.js](read-guide-2.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/service-public.gouv.fr/tasks/read-guide-1.js > ~/.cdp/spguide1.js`
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/service-public.gouv.fr/tasks/read-guide-2.js > ~/.cdp/spguide2.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/spguide1.js)"`, for `#2` with `spguide2.js`. `Q` as in the `run` line
