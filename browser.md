@@ -31,9 +31,15 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.cdp\cdp.ps1" start
 ```
 
 - **Already running?** Use it.
-- **Not running?** It lists the installed browsers. Then **always ask the user these two questions together, and wait for the answers. Never decide for them:**
+- **Not running?** It lists the installed browsers. Then **always ask the user these three questions together, and wait for the answers. Never decide for them:**
   1. **Which browser should agents use?** Offer the installed ones, then run `start NAME`, for example `start brave`.
   2. **Should I remember how to do this?** Next time they can just say "open www..." or "use the browser". If yes, do step 2. If no, skip it. Don't ask this one if the skill already exists.
+  3. **How should I handle cookies in my browser?** "Websites save small files, called cookies. Some make a site work, others track you."
+     - **1 As few as possible:** I block other companies' cookies and delete the rest whenever my browser closes. You have to sign in again each time.
+     - **2 Only what's needed (recommended):** I block other companies' cookies and refuse optional ones. You stay signed in.
+     - **3 Allow all:** sites and their partners may track what I do in this browser.
+
+     Save the answer in `~/.web-playbook/all-sites.md`, then follow rule 10. Don't ask if it is already there.
 - Works with Chrome, Brave, Edge, Chromium and Vivaldi. Firefox, Tor and Safari use other protocols and don't work here. Ask before installing anything.
 - It opens in the background with its own profile. If a site needs login, ask the user to log in once in that window; it stays logged in.
 
@@ -99,6 +105,14 @@ Actions print the updated page: fields and buttons, but only the first links. **
 7. **Page asks "Are you sure?"** It is answered "Cancel" by default. To confirm, set the environment variable `CDP_ACCEPT=1` for that one command (rule 4 applies).
 8. **Need a second, isolated browser?** Set `CDP_PORT=9230` for every command.
 9. **Load one page of a site at a time,** as a person would: no parallel tabs, hidden frames or long series of searches. About 30 searches in a few minutes got an agent blocked. **Blocked (such as error 403)?** Stop using that site, don't look for a way around it, and tell the user.
+10. **Cookies:** follow the choice in `~/.web-playbook/all-sites.md`. None there? Use 2, and tell the user they can change it.
+    - **Choice 1 or 2, once per browser:** block other companies' cookies. Refusing in a site's window often doesn't stop them; this does. In Chrome, `open chrome://settings/cookies`, then:
+      `js TAB '(async () => { const all = r => [...r.querySelectorAll("*")].flatMap(e => e.shadowRoot ? [e, ...all(e.shadowRoot)] : [e]), b = all(document).find(e => /^block third-party/i.test(e.label || "")); if (!b) return "NOT FOUND"; b.click(); await new Promise(r => setTimeout(r, 800)); return b.checked ? "on" : "NOT ON" })()'`
+    - **Choice 1 also:** `nav TAB chrome://settings/content/siteData`, then the same command with `/^delete data/i`. Deleted when the browser closes.
+    - "NOT FOUND" (other browser or language)? Set it on the browser's own settings page and check it with `shot`.
+    - **Cookie window:** with 1 or 2, leave it unless it's in the way. Then refuse: "Reject all" or "Only necessary", or open its settings, switch off everything optional and save. Closing it isn't refusing. With 3, accept. Only "accept or pay"? Ask the user.
+    - **A sign-in or page breaks?** Ask, then allow that one site on the same settings page, not everything.
+    - If asked, be honest: sites still see the internet address, and know who the user is when signed in.
 
 ## 5. Site maps: check before you explore
 
