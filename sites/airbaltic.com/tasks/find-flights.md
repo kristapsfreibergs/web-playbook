@@ -24,11 +24,14 @@ const loaded = await until(() => robot() || $$("section.flights").length >= ways
 if (robot()) return "CAPTCHA SHOWN: stop here and tell the user";
 if (!loaded) return "NO FLIGHTS SHOWN: " + body().replace(/\n+/g, " | ").slice(-1500);
 await nap(600);
+let month = "", marked = []; $$(".calendar__title, .calendar__day--selected").forEach(e => { if (e.matches(".calendar__title")) month = T(e); else marked.push(parseInt(T(e)) + " " + month) });
+const ask = new URL(performance.getEntriesByType("navigation")[0].name).searchParams, day = d => { const x = new Date(d + "T12:00"); return isNaN(x) ? "" : x.getDate() + " " + x.toLocaleString("en", { month: "long", year: "numeric" }) }, days = [marked[0], ways == 2 ? marked.at(-1) : null].filter(Boolean), want = [ask.get("departure"), ways == 2 ? ask.get("return") : null].filter(Boolean).map(day);
+if (days.join() != want.join()) return `CHECK THE DAY: the page shows ${days.join(" and ") || "no marked day"}, the address asks for ${ask.get("departure")} ${ask.get("return") || ""} (use YYYY-MM-DD)`;
 const money = e => { const c = e?.cloneNode(true); $$("sup", c || document.createElement("i")).forEach(s => s.textContent = "." + s.textContent); return parseFloat((c?.textContent || "").replace(/[^\d.]/g, "")) };
 const read = e => { const t = $$(".flights__item-time", e).map(T); return { e, dep: t[0], arr: t[1], time: T($(".flights__item-duration time", e)), via: T($(".flights__item-break-text", e)), price: money($(".flights__item-price strong", e)) || Infinity, right: T($(".flights__item-right", e)) } };
 const all = [...Array(ways).keys()].map(i => items(i).map(read)), wanted = [Q.out, Q.back];
 const show = (l, i) => (i ? "BACK" : "OUT") + ` (${l.length} flights)\n` + (Q.direct ? l.filter(f => /direct/i.test(f.via)) : [...l].sort((a, b) => a.price - b.price)).slice(0, Q.show || 8).map(f => `  ${f.dep} -> ${f.arr}, ${f.time}, ${f.via}, ${f.price < Infinity ? "from €" + f.price.toFixed(2) : f.right || "no price"}`).join("\n");
-let out = `${document.title}, ${new URLSearchParams(location.search).get("departure")} ${new URLSearchParams(location.search).get("return") || ""}\nPrices "from" are per flight, for the cheapest fare without a cabin bag\n` + all.map(show).join("\n");
+let out = `${document.title}, day on the page: ${days.join(" and ")}\nPrices "from" are per person, per flight, for the cheapest fare without a cabin bag\n` + all.map(show).join("\n");
 if (Q.fares === false) return out;
 const chosen = [];
 for (let i = 0; i < ways; i++) { const list = items(i).map(read), direct = list.filter(f => /direct/i.test(f.via)), time = f => f.dep.slice(0, 5), byTime = [...(Q.direct ? direct : list)].sort((a, b) => time(a) < time(b) ? -1 : 1), pick = wanted[i] == "last" ? byTime.at(-1) : wanted[i] == "first" ? byTime[0] : wanted[i] ? list.find(f => f.dep.startsWith(wanted[i])) : [...(direct.length ? direct : list)].sort((a, b) => a.price - b.price)[0];
