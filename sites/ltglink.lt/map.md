@@ -28,3 +28,7 @@ Lithuanian trains. Tickets are on `bilietas.ltglink.lt`, which opens in Lithuani
 - **From 3 people a [group ticket](https://ltglink.lt/en/group-tickets) is cheaper** in 2nd class: 10% for 3 to 20 people, 15% for 21 to 30, 20% from 31. It can't be exchanged, and only the whole group can return it.
 - On trips with a change, some trains have only 2nd class.
 - Clicking a class goes on towards buying. The button "Kaina nuo" only opens the details.
+
+## Not mapped yet
+
+Choosing seats, bicycles, adding discounts to a search, exchanging and refunding.
