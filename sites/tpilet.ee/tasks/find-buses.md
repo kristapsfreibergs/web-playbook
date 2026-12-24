@@ -1,24 +1,25 @@
 # Find buses and prices
 
-tpilet.ee · 3 commands: open, read, close · checked 2026-12-24, 1 job · traps: [map](../map.md)
+tpilet.ee · 2 commands: run, close · checked 2026-12-24, 1 job with this command · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/tpilet" n ".js")}' FILE`
-- **Open the search:** `open "https://www.tpilet.ee/buy-ticket/results?departureStop=17028&destinationStop=17058&departureDate=2027-01-15&step=results"`
-  - Stops: Tallinn 17028, Tartu 17058, Pärnu 8723, Narva 16404, Viljandi 12611, Riga 18859, Vilnius 18862 (all main coach stations)
-  - Another stop, from any page of the site: `js TAB "Q = { find: 'Kuressaare' }; $(cat ~/.cdp/tpilet1.js)"` lists the numbers
-- **Read all buses of the day,** at once: `js TAB "Q = { people: 2 }; $(cat ~/.cdp/tpilet1.js)"`. Optional: `sort: 'price'`
-- **Tell the user:** total price, times, company, class, seats free, and the return rules from the map
+- **Search and read, also the way back:** `run tpilet.ee/find-buses new "https://www.tpilet.ee/buy-ticket/results?departureStop=17028&destinationStop=17058&departureDate=2027-01-15&returnDate=2027-01-17&step=results" "Q = {people: [35, 8, 'pet'], after: '08:00', arriveBy: '14:00', ret: {after: '15:00'}}"`. Takes about 20 s. No way back: leave out `returnDate`
+  - Coach stations: Tallinn 17028, Tartu 17058, Pärnu 8723, Narva 16404, Viljandi 12611, Rakvere 10615, Kuressaare 7800, Haapsalu 8533, Võru 10527, Valga 9082, Jõhvi 17202, Paide 8886, Kärdla 13449; Riga 18859 (airport 18860), Vilnius 18862, Kaunas 18921, Warsaw 18925, Helsinki 21874
+  - Another stop, or one nearer: `run tpilet.ee/find-buses new "https://www.tpilet.ee/buy-ticket" "Q = {find: 'Valmiera'}"`
+- **`people` in the first search:** a number = adults of 27 to 59. Anybody younger, from 60, or a pet: the ages, `[35, 24, 66, 5, 'pet']`, at most 10. Students get a discount by age (up to 26), not by card. Disabled: `'40 Handi2'` (severe), `'9 Handi3'` (child), `'40 Handi5'` (blind), `'40 Handi1'` (their guide)
+- All optional: `after`, `before` (they leave), `arriveBy`, the same in `ret` for the way back; `company: 'lux'`, `class: 'business'`, `changes: true` (lists trips with a change too; without direct buses it does so by itself), `direct: true`, `sort: 'time'` or `'duration'` (one line per bus), `details: '10:00'` (stops of that direct bus, way there), `max: 30`
+- **Other wishes, same page:** `TAB` and `-` instead of `new` and the address
+- **Enough:** one search reads all buses of the day, both ways, from every company, for everyone; compares prices, trips with a change, and what a return gives back. Buses with the same price stand on one line. Don't open trips, price windows or rule pages to confirm. ONE more is worth it only for:
+  - another day, if the user is open: prices change by day
+  - a bus with too few seats: a smaller group may still fit
+- The result ends with `NEXT`: a question per wish with the complete command. None fits? Stop
+- **Tell the user:** day, times, company, change and minutes for it, total for everyone with the fee, seats if few, whether it can be returned and until when, notices, cheaper offers on the company's own site with their condition, that prices change, and the link to buy
 
-```js
-(async Q => { const nap = ms => new Promise(r => setTimeout(r, ms)), text = () => document.body.innerText.replace(/\n+/g, " | ").replace(/\s+/g, " ");
-if (Q.find) { const a = await (await fetch("/api/TripSearch/Stops", { headers: { "x-user-language": "en" } })).json().then(j => Array.isArray(j) ? j : Object.values(j).find(Array.isArray)), k = Q.find.toLowerCase(), hit = a.filter(s => (s.cityName + " " + s.defaultName).toLowerCase().includes(k)).sort((x, y) => /coach station/i.test(y.defaultName) - /coach station/i.test(x.defaultName) || y.platforms.length - x.platforms.length); return hit.slice(0, 12).map(s => `${s.id} = ${s.defaultName}, ${s.cityName}, ${s.countryName}`).join("\n") || "no such stop" }
-for (let i = 0; i < 100 && !/\d+ trips? found|no trips|not found|No results/i.test(text()); i++) await nap(250);
-let last = ""; for (let i = 0; i < 20; i++) { await nap(500); const t = text(); if (t == last && !/loading/i.test(t)) break; last = t; scrollTo(0, document.body.scrollHeight) }
-const t = text(), head = (t.match(/\d+ trips? found\.? \| [^|]*/) || ["NO TRIPS SHOWN: " + t.slice(100, 900)])[0], want = Q.people || 1, eur = x => parseFloat(x.replace(",", "."));
-const cards = [...document.querySelectorAll("article")].map(a => ({ a, x: a.innerText.replace(/\s*\n+\s*/g, " | ").replace(/\s+/g, " ") })).filter(c => /^\d\d:\d\d \|/.test(c.x)); let shown = 0;
-const rows = cards.map(({ a, x }) => { const time = x.match(/\b\d\d:\d\d\b/g), c = [...x.matchAll(/([A-Z][\w ]*class)(?: - (\d+))? \| ([\d.,]+) ?€.*?(\d+) seats?/g)].map(m => { const n = +(m[2] || 1); shown = n; return { cls: m[1], one: eur(m[3]) / n, seats: +m[4] } }); return { dep: time[0], arr: time[1], dur: (x.match(/\d+:\d\dh/) || [""])[0], c, price: Math.min(...c.map(k => k.one), Infinity), by: a.querySelector("img[alt]")?.alt || "", why: (x.match(/no presales|sold out|not available/i) || ["check the page"])[0], note: (x.match(/Boarding[^|]*/) || [""])[0] } });
-const iso = new URL(performance.getEntriesByType("navigation")[0].name).searchParams.get("departureDate") || "", want2 = new Date(iso + "T12:00"), dm = (head.match(/(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)/) || []); if (rows.length && (isNaN(want2) || !dm[1] || +dm[1] != want2.getDate() || dm[2] != want2.toLocaleString("en", { month: "long" }))) return `WRONG DAY: the page shows ${dm[0] || "no readable day"}, the address asks for ${iso || "no day"} (use departureDate=YYYY-MM-DD)`;
-const list = Q.sort == "price" ? [...rows].sort((a, b) => a.price - b.price) : rows;
-return `${head} | ${location.search}\n${rows.length} direct buses read. The page counts ${shown} passenger(s); prices below = total for ${want} adult(s), with the service fee of 0.65 per ticket\n` + list.map(r => `${r.dep} -> ${r.arr} | ${r.dur} | ${r.by} | ${r.c.map(k => `${k.cls} €${(k.one * want).toFixed(2)} (${k.seats} seats free${k.seats < want ? ", NOT ENOUGH" : ""})`).join(", ") || "NO PRICE: " + r.why}${r.note ? " | " + r.note : ""}`).join("\n") })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [find-buses-1.js](find-buses-1.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/tpilet.ee/tasks/find-buses-1.js > ~/.cdp/tpilet1.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/tpilet1.js)"`. `Q` as in the `run` line
