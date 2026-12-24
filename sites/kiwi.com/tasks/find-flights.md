@@ -1,40 +1,34 @@
 # Find flights
 
-kiwi.com · 3 commands: open, read, close · checked 2026-12-24 · traps: [map](../map.md)
+kiwi.com · 2 commands: run, close · checked 2026-12-24, 1 job, last fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Ask:** from, to, dates (exact or flexible), how many adults and children, which bags, and whether changing planes or airports is fine
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/kiwi" n ".js")}' FILE`
-- **Open the search.** Everything is in the address, so don't fill in the form or answer the cookie window:
-  `open "https://www.kiwi.com/en/search/results/riga-latvia/barcelona-spain/2027-05-10/2027-05-17?sortBy=price&adults=2&bags=1.1-1.0-"`
+- **Ask, if it isn't clear:** dates (exact or flexible), how many people and ages, which bags, separate tickets (self-transfer) fine or not
+- **The search address** holds everything; leave the form and the cookie window:
+  `https://www.kiwi.com/en/search/results/riga-latvia/barcelona-spain/2027-05-10/2027-05-17?sortBy=price&adults=2&bags=1.1_1.0-`
   - Places: `city-country` in English, such as `london-united-kingdom`
   - Dates: `2027-05-10`, or a range `2027-05-01_2027-05-31`. The way back: a date, a range, a number of nights `3-5`, or `no-return`
-  - People: `adults=2&children=1`
-  - Bags: one `CABIN.CHECKED-` for each person. `1.1-1.0-` = the first has a cabin and a checked bag, the second a cabin bag
-  - Stops: `stopNumber=0~true` direct, `1~true` at most one, `1~false` also without a night stopover
-  - No change of airport: `allowDifferentStationConnection=false`
+  - People: `adults=2&children=1` (2 to 17 years) `&infants=1`
+  - Bags: `CABIN.CHECKED` for each person, adults joined by `_`, then `-`, then the children. `1.1_1.0-0.0` = first adult a cabin and a checked bag, second a cabin bag, child only a small bag
+  - Hours, whole ones: `times=6-14-0-22` = leaves 06:00 to 14:00, lands 00:00 to 22:00. The way back after `_`: `times=6-14-0-22_12-24-0-24`
+  - Stops: `stopNumber=0~true` direct, `1~true` at most one, `2~false` at most two, none at night
+  - No change of airport: `allowDifferentStationConnection=false`. Same airport for the way back: `returnFromDifferentAirport=false&returnToDifferentAirport=false`
+  - No separate tickets, no tricks: `enableSelfTransfer=false&enableThrowAwayTicketing=false&enableTrueHiddenCity=false`
   - Order: `sortBy=price`, `duration` or `quality`
-- **Read the results,** at once: `js TAB "Q = {}; $(cat ~/.cdp/kiwi1.js)"`. In 10 to 20 seconds: the cheapest trips, with times, airlines, stops, the bags in the price, warnings, and rough prices on nearby dates. `show: 8` and `more: 2` (how often to load more) are optional
-- **Who operates a flight, and waiting times:** click the trip's card; they are in the "Trip details" window
-- **Another search:** `nav TAB "ADDRESS"`, then the same command
-- **Tell the user:** total price for everyone, bags included, times, stops, any self-transfer or airport change, and the address of the search
+- **Search and read:** `run kiwi.com/find-flights new "ADDRESS" "Q = {after: '08:00', arriveBy: '20:00', backAfter: '12:00'}"`. 15 to 30 seconds. All optional:
+  - `after`, `before` (leave), `arriveBy` (lands the same day), and `backAfter`, `backBefore`, `backArriveBy` for the way back: exact minutes. Put the hours in the address too, or cheap trips at other hours fill the list
+  - `details: 4` = how many trips it opens for each flight and the waits, the useful and the cheapest first; `show: 6`, `more: 2` (how often to load more)
+- **More from the same page,** without a new search: `run kiwi.com/find-flights TAB - "Q = {trip: '4, 6'}"` opens numbers 4 and 6
+- **Enough:** one search answers price for everyone with the bags in the address, times, stops, waits, separate tickets and airport changes. It waits for the final prices and reads about the 30 cheapest. Don't search again to confirm, don't click cards.
+  - One more search is worth it only for a wish under `NEXT` that the list doesn't answer. "None among those read" isn't "none": run that line if the user wants it
+  - Days can move: put the range in the FIRST address; one search compares them all. "OTHER DATES" was up to 25% off
+- **Tell the user:** price for everyone, bags included, local times, stops, self-transfer, airport change, nights on the way, arrival the next day, when you looked, and the address of the search. Without self-transfer, name the airline: the user can compare its own price (Kiwi.com adds a fee)
 
-```js
-(async Q => { const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], nap = ms => new Promise(r => setTimeout(r, ms)), T = e => (e?.innerText || "").replace(/\s+/g, " ").trim();
-const CARD = "[data-test=ResultCardWrapper]", moreButton = () => $$("button").find(b => /^(load|show) more/i.test(T(b)));
-const count = () => $$(CARD).length, until = async (f, ms) => { for (const t = Date.now(); Date.now() - t < ms; await nap(200)) if (f()) return true; return false };
-performance.setResourceTimingBufferSize(5000);
-const answers = () => performance.getEntriesByType("resource").filter(r => /ItinerariesQuery/.test(r.name)), last = () => Math.max(0, ...answers().map(r => r.responseEnd));
-const finished = await until(() => count() && moreButton() || last() && performance.now() - last() > 9000, 50000);
-for (let i = 0; i < (Q.more ?? 2) && moreButton(); i++) { const c = count(); scrollTo(0, 0); await nap(150); moreButton()?.scrollIntoView({ block: "center" }); if (!await until(() => count() > c, 6000)) break; await until(moreButton, 6000); await nap(300) }
-const more = !!moreButton();
-const time = e => (e?.getAttribute("datetime") || "").slice(0, 16).replace("T", " ");
-const cards = $$(CARD).map(c => {
-  const legs = $$("[data-test=ResultCardSectorWrapper]", c).map(s => { const t = $$("[data-test=TripTimestamp] time", s), p = $$("[data-test=stationName]", s).map(T), d = $$("[role=status] time", s).map(T)[0], air = [...new Set($$("[data-test=ResultCardCarrierLogo] img", s).map(i => i.title))].join(" + "); return `${p[0]} ${time(t[0])} -> ${p.at(-1)} ${time(t.at(-1))}, ${d}, ${T($("[data-test^=StopCountBadge]", s)) || "stops not shown"}, ${air}` });
-  const bag = k => T($(`[data-test=BaggageBreakdown${k}]`, c)) || "?", price = T($("[data-test=ResultCardPrice]", c));
-  return { price, legs, bags: `bags in the price, for all passengers: ${bag("PersonalItem")} small personal, ${bag("CabinBag")} cabin, ${bag("CheckedBag")} checked`, note: T($("[data-test=ResultCardBadges]", c)).replace(/^[\d\s?]+/, ""), left: T(c).match(/\d+ seats? left/)?.[0] } });
-const days = $$("[data-test=QuickNavigationButton]").map(b => [T($("[data-test=QuickNavigationDate]", b)), T($("[data-test=QuickNavigationPrice]", b))]).filter(x => /\d/.test(x[1])).map(x => x.join(" "));
-const tabs = $$("[data-test^=SortBy-], [data-test^=ActiveSorter]").map(T).filter(Boolean), where = decodeURIComponent(location.pathname.split("/results/")[1] || location.pathname) + " " + decodeURIComponent(location.search);
-if (!cards.length) return "NO FLIGHTS SHOWN for " + where + "\n" + T($("[data-test=SearchResultsView]") || document.body).slice(-500) + "\nOTHER DATES: " + (days.join("; ") || "none shown");
-return `${finished ? "" : "THE SEARCH WAS NOT FINISHED: run this again\\n"}${document.title} | ${where}\n${cards.length} trips read, ${more ? "there are more (dearer ones, if sorted by price)" : "no more shown"}. ${tabs.join("; ")}\nOTHER DATES (rough prices, can be out of date): ${days.join("; ") || "not shown"}\n` + cards.slice(0, Q.show || 8).map((c, i) => `${i + 1}. ${c.price} | ${c.legs.join(" || ")} | ${c.bags} | ${c.note}${c.left ? " | " + c.left : ""}`).join("\n") })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [find-flights-1.js](find-flights-1.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/kiwi.com/tasks/find-flights-1.js > ~/.cdp/kiwi1.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/kiwi1.js)"`. `Q` as in the `run` line
