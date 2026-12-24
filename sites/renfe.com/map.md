@@ -9,37 +9,35 @@ Spanish trains (AVE, low-cost Avlo, Intercity, Avant, regional). **Never buy or 
 
 | Task | Effect | Where |
 |---|---|---|
-| Find trains, prices, fares and the cheapest day, from 25 January 2027 | only looks | [tasks/find-trains.md](tasks/find-trains.md) |
+| Find trains, fares and the cheapest day, from 25 January 2027 | only looks | [tasks/find-trains.md](tasks/find-trains.md) |
 | Travel before 25 January 2027 | the user | renfe.com: the new shop doesn't have those days |
 | Change or cancel a ticket | the user | "Gestiona tu billete" on renfe.com |
-| Buy | **costs money** | the user continues from the results |
+| Buy | **costs money** | the user, from the results |
 
-## Fares
+## Good to know
 
-For travel from 25 January 2027 ([changes](https://www.renfe.com/es/en/ayuda/change-ticket), [refunds](https://www.renfe.com/es/en/ayuda/cancel-ticket)). A cheaper new train gives nothing back.
+Renfe's rules from 25 January 2027, read 2026-12-24.
 
-AVE and Intercity:
-
-- **Básico:** change 10 € each plus any price difference, at least 24 hours before departure. No refund.
-- **Elige, Elige Confort:** change for the price difference only, 70% refund.
-- **Flex add-on for AVE, not with Básico:** refund 100% up to 7 days before departure, then 95%. 10 € on the help page, 5 € once in the shop: the shop counts.
-- **Premium:** the same refund as Flex, plus a meal and the lounge.
-
-Avlo ([rules](https://www.renfe.com/es/en/regulations)):
-
-- **Without Smart:** no changes, no refund. Only one hand bag and one cabin case.
-- **With Smart, 10 €, only when buying:** unlimited changes for the price difference; refund 100% up to 7 days before, then 80%, without the 10 €.
-
-Avant and regional trains: usually a refund minus 15%.
+- **Sources:** [changes](https://www.renfe.com/es/en/ayuda/change-ticket), [refunds](https://www.renfe.com/es/en/ayuda/cancel-ticket), [everything](https://www.renfe.com/es/en/regulations). Flex: 10 € on the help page, once 5 € in the shop, which counts; not said if per person.
+- **Children:** 4 to 13 pay 40% less, on Avlo 5 € (two per adult). Under 4 free on a lap, one per adult.
+- **Luggage:** 3 pieces, 25 kg together, biggest 85x55x35 cm.
+- **Seat choice:** extra, free with Premium. **Bicycle:** in a case; over 180 cm (sides added) extra.
+- **Pets:** to 10 kg in a carrier, extra (Avlo 10 €). Dogs to 40 kg: only some trains.
+- **Missed train:** Elige pays 30% of a new ticket, Premium 0, at the station within 30 minutes. Básico, Avlo: ticket lost.
+- **Late:** from 60 minutes 50% back, over 90 100%, unless the shop's notice excludes it. Bus instead of train: 15% back (Confort 30%, Premium 50%).
+- **Cercanías** (local trains): free with an AVE or Intercity ticket, 4 hours before and after.
 
 ## Traps
 
-- **`look` shows wrong times.** Its labels use this computer's time zone; the page and the command give Spanish time.
-- **`text` doesn't show the trains, and the list fills in slowly.** The command handles both.
-- **Prices are for everyone together,** in the cheapest fare. The prices per day are for one person, rounded, and the cheapest of the whole day: often a very early or late train.
-- "Tren completo" means sold out. "Sin paradas" is nonstop, "1 transbordo" a change of trains.
+- **Madrid has two big stations,** Puerta de Atocha and Chamartín: always say which.
+- **From 4 people the cheapest price is a group fare:** no changes.
+- **`look` shows wrong times.** The command gives Spanish time.
+- **`text` doesn't show the trains.**
+- **Prices per day:** one person, rounded, any hour.
+- "Tren completo" = sold out.
+- **A discount card without its number:** full price, no warning.
 - **Never click a fare** ("Seleccionar tarifa"): that starts buying.
 
 ## Not mapped yet
 
-Discount cards, bikes and pets; whether Flex is per person or per trip; Cercanías (local trains); live delays.
+Prices of extras; Cercanías; live delays. Ouigo and Iryo (other companies) aren't here.
