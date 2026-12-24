@@ -1,23 +1,25 @@
 # Find trains and prices
 
-vr.fi · 3 commands: open, read, close · checked 2026-12-24, 1 job · traps: [map](../map.md)
+vr.fi · 2 commands: run, close · checked 2026-12-24, 1 job, last small fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/vr" n ".js")}' FILE`
-- **Open the search:** `open "https://www.vr.fi/en/single-ticket-outbound-search-results?from=HKI&to=TKU&outboundDate=2027-01-15"`
-  - More people: add `&passengers[0][type]=ADULT&passengers[1][type]=ADULT`
-  - Codes: Helsinki HKI, Helsinki Airport LEN, Tampere TPE, Turku TKU, Oulu OL, Rovaniemi ROI, Jyväskylä JY, Kuopio KUO, Lahti LH, Joensuu JNS, Vaasa VS, Seinäjoki SK, Pori PRI, Kajaani KAJ, Lappeenranta LR, Kemi KEM, Kemijärvi KJÄ, Kolari KLI, Savonlinna SL, Mikkeli MI
-  - Another station: on `https://www.vr.fi/en`, close the cookie window (only the necessary ones), click "From", type the name, pick it from the list, choose any "To" and click "Search for journeys". The address then shows the code: `from=MI` is Mikkeli
-- **Read all trains of the day,** at once: `js TAB "Q = {}; $(cat ~/.cdp/vr1.js)"`. Optional: `sort: 'price'`, `direct: true`, `after: '15:00'`, `before: '20:00'` (departure)
-- **Tell the user:** price for everyone, times, changes, and the change and cancel rules from the map
+- **The search address:** `https://www.vr.fi/en/single-ticket-outbound-search-results?from=HKI&to=TKU&outboundDate=2027-01-15`
+  - More people, each with a number: `&passengers[0][type]=ADULT&passengers[1][type]=CHILD`. Also `PENSIONER` (20% off), `STUDENT` (30% off, student card). Child = 4 to 17, in night trains 11 to 17; younger travel free without an own seat or bed. No discounts on cabins
+  - Codes: Helsinki HKI, Helsinki Airport LEN, Tampere TPE, Turku TKU, Oulu OL, Rovaniemi ROI, Jyväskylä JY, Kuopio KUO, Lahti LH, Joensuu JNS, Vaasa VS, Seinäjoki SK, Pori PRI, Kajaani KAJ, Lappeenranta LR, Kemi KEM, Kemijärvi KJÄ, Kolari KLI, Savonlinna SL
+  - **Another station:** write its name instead of a code (`to=Mikkeli`). The command then picks it in the page's own station field, or prints the names that fit
+- **Search and read:** `run vr.fi/find-trains new "ADDRESS" "Q = {from: 'Helsinki', to: 'Turku', day: '2027-01-15'}"`. Always give these three: the command checks them. Optional:
+  - `after: '15:00'`, `before: '20:00'` (leaves by), `arriveBy: '22:00'` (same day), `direct: true`, `changes: 1` (at most), `sort: 'price'` or `'time'`
+  - `cabin: true` (night trains: also the price with a sleeping cabin), `week: true` (cheapest price of each day that week)
+  - Another question about the same trains? `run vr.fi/find-trains TAB - "Q = {...}"`: no new search
+- **Return trip:** a second search with the names swapped. Add the two prices.
+- **Enough:** one search shows every train the site offers that day, with cheapest, ties, fastest, arrival after midnight, and the rules for changing and cancelling. Don't search again to confirm or open the ticket pages.
+- **Tell the user:** times, changes, train, price for everyone, and what changing or cancelling costs
 
-```js
-(async Q => { const $$ = (s, e = document) => [...e.querySelectorAll(s)], nap = ms => new Promise(r => setTimeout(r, ms)), T = e => (e?.innerText || "").replace(/\s+/g, " ").trim(), ITEM = "[data-testid=connection-list-item]";
-for (let i = 0; i < 80 && !$$(ITEM).length; i++) await nap(250);
-let n = -1; for (let i = 0; i < 20 && ($$(ITEM).length != n || $$(ITEM).some(e => !/€|sold out|not available/i.test(T(e)))); i++) { n = $$(ITEM).length; await nap(400) }
-if (!n || n < 1) return "NO TRAINS SHOWN: " + T(document.querySelector("main") || document.body).slice(0, 700);
-const part = (e, k) => T(e.querySelector(`[data-testid^="connection-list-item__${k}"]`)).replace(/^.*(Departure|Arrival|Travel) time:? ?/, "").replace(/^[ ,]+|[ ,]+$/g, ""), body = T(document.body), head = (body.match(/Outbound: .*?(?=\d{1,2}:\d\d)/) || [""])[0];
-const rows = $$(ITEM).map(e => ({ dep: part(e, "time_departure"), arr: part(e, "time_arrival"), dur: part(e, "duration"), via: part(e, "transferCount"), trains: part(e, "train-list").replace(/ , /g, " + "), price: parseFloat((T(e).match(/€\s?([\d.,]+)/) || [])[1]?.replace(",", "")) || null, note: (T(e).match(/(Many|Few|\d+) seats? left|sold out|[^,€]*sold out/i) || [""])[0] }));
-const min = x => { const [h, m] = x.split(":").map(Number); return h * 60 + m }, dayShift = rows.reduce((d, r, i) => { if (i && min(r.dep) < min(rows[i - 1].dep) - 60) d++; r.next = d; return d }, 0), ok = rows.filter(r => (!Q.after || min(r.dep) >= min(Q.after)) && (!Q.before || min(r.dep) <= min(Q.before)) && (!Q.direct || /direct/i.test(r.via))), list = Q.sort == "price" ? [...ok].sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9)) : ok;
-return `${head} | ${location.search}\n${rows.length} trains, ${ok.length} fit. Price = everyone together, Eko class, no extras\n` + list.map(r => `${r.next ? "NEXT DAY " : ""}${r.dep} -> ${r.arr}${min(r.arr) < min(r.dep) ? " (+1 day)" : ""} | ${r.dur} | ${r.via} | ${r.trains} | ${r.price ? "€" + r.price.toFixed(2) : "no price"} ${r.note}`).join("\n") })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [find-trains-1.js](find-trains-1.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/vr.fi/tasks/find-trains-1.js > ~/.cdp/vr1.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/vr1.js)"`. `Q` as in the `run` line
