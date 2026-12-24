@@ -1,7 +1,7 @@
 # github.com
 
 Checked 2026-12-24 · Chrome, English · login: needed to change anything and for private repos (404 when signed out)
-Rules: robots.txt asks crawlers to use the [API](https://docs.github.com). Use this map only for the user's own work, not for collecting data.
+Rules: robots.txt asks Claude for at most one page a second and closes raw, tree and commits pages to it; the [API](https://docs.github.com) covers those. The [policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) forbid "excessive automated bulk activity". Use this map only for the user's own work, not for collecting data.
 
 ## Pages
 
