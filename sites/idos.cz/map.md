@@ -1,7 +1,7 @@
 # idos.cz
 
 Checked 2026-12-24 · Chrome, signed out · login: not needed to search
-Rules: robots.txt closes only `/Ajax/`; the terms we read say nothing about automated use. One search at a time.
+Rules: robots.txt closes only `/Ajax/`. The [terms](https://idos.cz/en/smluvni-podminky/) don't mention automated tools, but allow only the user's own use (2.1) and forbid using the search data in other applications (2.2) or collecting it to process and share (2.9). One search at a time, for the user's own trip; don't store or pass on the results.
 
 All trains, buses and city transport in Czechia, with prices for many of them. **Never buy or type passenger details:** the user does that.
 
@@ -23,3 +23,7 @@ All trains, buses and city transport in Czechia, with prices for many of them. *
 - City names cover all stations of the city. Read which station a bus or train leaves from.
 - The page shows three connections at a time; the command loads more.
 - The cookie window can stay open.
+
+## Not mapped yet
+
+The departures page, discounts for children, students and older people, buying.
