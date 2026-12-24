@@ -1,43 +1,30 @@
 # gitlab.com
 
-From working notes, last used 2026-08-07 on a self-hosted GitLab · login: needed for private projects
-Rules: robots.txt asks crawlers to go slowly; the terms were not checked. Use it only for work in the user's own projects.
+Checked 2026-12-24 on public projects of gitlab.com · Chrome, signed out · login: needed for private projects
+Rules: robots.txt keeps crawlers out of `/api/`; the documented [GraphQL API](https://docs.gitlab.com/api/graphql/) is meant for use by programs, with rate limits. The terms were not fully checked. Use it only for the user's own work.
 
-**Self-hosted GitLab works the same**, with the company's own address instead of `gitlab.com`. A token from one doesn't work on the other. Never put a company address in this file.
-
-## Pages
-
-| Address | What |
-|---|---|
-| `/-/user_settings/personal_access_tokens` | access tokens: secret, only the user creates and copies them |
+**Self-hosted GitLab** should work the same from a tab where the user is signed in, with the company's own address (not tested yet). Never put a company address in this file.
 
 ## Endpoints
 
-Needs a personal access token (`read_api` is enough for reading), in an environment variable that the user sets, sent as the header `PRIVATE-TOKEN`. Never print it or save it in a file.
-
-| GET `/api/v4/...` | Returns |
+| Address | What |
 |---|---|
-| `user` | who the token belongs to; use it as a test |
-| `merge_requests?scope=all&author_id=ID&state=merged&updated_after=DATE&per_page=100&page=N` | merge requests |
-| `projects/ID/merge_requests/IID/changes` | changed lines of one merge request |
-| `projects/ID/merge_requests/IID/commits` | its commits |
-| `projects/ID/repository/commits?since=&until=&all=true` | commits |
-| `users/ID/contributed_projects` | projects someone worked on |
+| POST `/api/graphql`, from a tab on the site | merge requests **with their line counts in one request**. Only reads when the query starts with `{`; never send a `mutation` without asking |
+| GET `/api/v4/...` | the older API; one request per merge request for line counts |
+
+No token needed: public projects work signed out, and a signed-in tab uses the user's login. Never open or read `/-/user_settings/personal_access_tokens`.
 
 ## Traps
 
-- **Period:** filter on `merged_at`. `updated_after` is only a rough first filter.
-- **The commit list with an author filter can miss most commits** in big projects, without an error. Count from merge requests instead.
-- **Very large changes are cut off:** a `changes_count` ending in `+` means the real number is higher.
-- **Rebased commits appear several times** with different ids. Skip merge commits too.
-- **Commit email is often not the account email.** Match people by user id.
-- **A failed request is not zero.** Retry, and report failures separately.
-- **Code search** can return nothing on self-hosted servers: list the files and read them instead.
-- **PowerShell 5.1** garbles accented names unless you read the answer as UTF-8.
+- **Period:** filter on the merge date (`mergedAfter`, `mergedBefore`), not on "updated".
+- **Work pushed without a merge request** isn't included. Say so.
+- **Counting from commits goes wrong:** rebased commits appear several times, and the author's email is often not the account's.
+- **Line counts include generated files,** such as lock files. A huge number usually means that, not a lot of work.
+- **"Does not exist or no permission"** is not zero. Signed out, searching by person across all projects isn't allowed: name the project.
 
 ## Not mapped yet
 
-All web pages (projects, issues, merge requests, pipelines, settings).
+Issues, pipelines, settings, code search.
 
 ## Tasks
 
@@ -45,5 +32,4 @@ Open only the one you need. No effect listed? That is not a promise that it is s
 
 | Task | Effect | File |
 |---|---|---|
-| List someone's merged work in a period ("what did they get done?") |  | [tasks/list-merged-work.md](tasks/list-merged-work.md) |
-| Count changed lines |  | [tasks/count-changed-lines.md](tasks/count-changed-lines.md) |
+| List someone's merged work in a period, with changed lines ("what did they get done?") |  | [tasks/list-merged-work.md](tasks/list-merged-work.md) |
