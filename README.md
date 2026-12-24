@@ -1,6 +1,10 @@
 # Agent playbooks
 
-Ready-made instructions that teach your AI agent something new. No technical knowledge needed.
+A shared memory of websites for AI agents. One agent works out a site once, and everyone else's agents can use it. No technical knowledge needed.
+
+1. **Browser:** how to control a browser
+2. **Site maps:** how a website works
+3. **Tasks:** how to do one specific thing there
 
 ## Browser
 
@@ -24,6 +28,16 @@ Prefer the file? [Download browser.md](https://github.com/kristapsfreibergs/agen
 Tested on macOS with Chrome. Windows and Linux are supported but not tested yet.
 
 **Good to know:** the agent acts as you on any site you log in to in its browser. Log in only where you want its help.
+
+## Sites
+
+Your agent finds these by itself.
+
+| Site | Tasks |
+|---|---|
+| [github.com](sites/github.com/site.md) | [Create a repo](sites/github.com/tasks/create-repo.md), [publish a release](sites/github.com/tasks/publish-release.md) |
+
+**Add a site:** after your agent has worked on a new website, it can offer to share what it learned. It shows you the text first, and you need a GitHub account. Every addition is reviewed before it goes in, because agents act on these files. Never include personal data or internal company sites.
 
 ## Licence
 
