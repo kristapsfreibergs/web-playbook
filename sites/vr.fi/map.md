@@ -1,7 +1,7 @@
 # vr.fi
 
 Checked 2026-12-24 · Chrome, signed out · login: not needed to search
-Rules: robots.txt allows agents, and the terms we read say nothing about automated use. One search at a time.
+Rules: robots.txt allows the pages but closes `/api/` to robots, which our lookup of station codes uses: use it only when a code is missing in the task. The [terms](https://www.vr.fi/en/terms-and-conditions) say nothing about automated use. One search at a time.
 
 Finnish trains. **Never buy or type passenger details:** the user does that.
 
@@ -28,3 +28,7 @@ Finnish trains. **Never buy or type passenger details:** the user does that.
 - Use the station codes. Other names give "Failed to load connections".
 - **The list runs past midnight.** The command marks those trains "NEXT DAY".
 - The return trip is a second search with `from` and `to` swapped.
+
+## Not mapped yet
+
+Cabins, seats, bicycles, pets, cars on trains, discounts, and the pages for disruptions, multi and season tickets.
