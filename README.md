@@ -28,7 +28,9 @@ flowchart LR
     B -- No --> D["Find a way"]
     C --> E["Job done"]
     D --> E
-    D -. "if you agree" .-> F["New map<br/>for everyone"]
+    D -.-> F["New map for everyone,<br/>if you agree"]
+    F ~~~ G[" "]
+    style G fill:none,stroke:none
 ```
 
 Think of it as a city guide:
