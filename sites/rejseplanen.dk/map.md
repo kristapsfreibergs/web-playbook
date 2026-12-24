@@ -1,7 +1,7 @@
 # rejseplanen.dk
 
 Checked 2026-12-24 · Chrome, signed out · login: not needed to search
-Rules: robots.txt was not found, and we did not find terms for the website. One search at a time.
+Rules: there is no robots.txt. The [terms](https://www.rejsekortrejseplan.dk/en-us/terms-and-conditions) cover tickets and cards; we found none for the travel planner. One search at a time. For more than that, ask for [Rejseplan's data](https://labs.rejseplan.dk/hc/en-us).
 
 All trains, buses, metro and ferries in Denmark. The site moves you to `rejseplan.dk`. **Never buy or type passenger details:** the user does that.
 
