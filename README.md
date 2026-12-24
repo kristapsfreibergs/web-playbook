@@ -33,6 +33,23 @@ flowchart LR
     style G fill:none,stroke:none
 ```
 
+**How it finds a way on a new website:**
+
+```mermaid
+flowchart LR
+    A["1. Check<br/>the rules"] --> B["2. Map<br/>the pages"] --> C["3. Map<br/>the API"] --> D["4. Map<br/>the task"] --> E["5. Keep the<br/>shortest way"]
+    E ~~~ F[" "]
+    style F fill:none,stroke:none
+```
+
+1. **Check the rules:** does the website allow agents? If not, it stops and tells you.
+2. **Map the pages:** which pages, buttons and forms there are, and where they lead.
+3. **Map the API:** the direct lines a website uses to fetch its own data. One request there can replace many clicks.
+4. **Map the task:** try the different ways to do what you asked, by clicking or through the API.
+5. **Keep the shortest way** that works every time, plus a backup in case the website changes.
+
+Steps 2 and 3 describe the whole website, so they help with any task. Step 4 is about one specific job, such as "publish a release".
+
 Think of it as a city guide:
 
 1. **Browser:** the car. How the agent opens pages, clicks and types.

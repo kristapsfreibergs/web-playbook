@@ -111,9 +111,13 @@ Each file has two parts: the **map** (what is there: pages, elements, endpoints,
 ### Map a new site
 
 1. **Check the site's rules first:** `https://DOMAIN/robots.txt` and its terms. If they forbid automated or AI use, don't map it, and tell the user.
-2. Open one page of each type (home, list, detail, search, form) and run `map TAB` on it. Only look: submit nothing. Go slowly.
-3. Write one file in the format below. Include only what you saw working.
-4. For tasks, compare the ways to do it and keep **the shortest one that works reliably**, plus one fallback. If you find a shorter way for an existing task, replace the old one.
+2. **Map the pages:** open one page of each type (home, list, detail, search, form) and run `map TAB` on it. Only look: submit nothing. Go slowly.
+3. **Map the API:** `map` ends with the endpoints the page called. Scroll, open a tab or change a filter, then run `map` again to see which new ones appear.
+   - Try the ones that only read data, from a tab on that site: `js TAB 'fetch("/api/...").then(r => r.json())'`. Note the address, its parameters and which fields come back, never the data itself.
+   - **Never call an endpoint that changes something** (POST, PUT, PATCH, DELETE) just to see what it does.
+   - If the site has an official public API, name it and link its documentation: it is more stable than internal endpoints.
+4. **Map the task:** list the ways to do it (clicking, a prefilled address, an endpoint) and count the steps. Keep **the shortest one that works reliably**, plus one fallback. For anything that changes data, prefer the visible page, so the user can see it before it happens. If you find a shorter way for an existing task, replace the old one.
+5. Write one file in the format below. Include only what you saw working.
 
 ```
 # DOMAIN
