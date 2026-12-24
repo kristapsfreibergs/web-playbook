@@ -19,6 +19,21 @@ Prefer the file? [Download browser.md](https://github.com/kristapsfreibergs/web-
 
 **Good to know:** the agent acts as you on any site you log in to in its browser. Log in only where you want its help.
 
+## Why use it
+
+Your agent finishes sooner and uses less of your AI allowance (tokens), because it doesn't have to work out the website first. Average per job:
+
+| Website | Without the map | With the map | Tokens saved |
+|---|---|---|---|
+| DiscoverCars: rental cars | 7 min 5 s | **1 min 30 s** | **55%** |
+| airBaltic: flights and fares | 2 min 45 s | **1 min 2 s** | **38%** |
+| Airbnb: places to stay | 2 min 11 s | **1 min 15 s** | **28%** |
+| Kiwi: flights | 4 min 4 s* | **1 min 22 s** | **15%** |
+
+The more a website hides behind clicks, such as deposits, bags or fees, the more a map helps. On simple or very famous sites it helps little: on ss.lv it saved about 6% of tokens, and on Wikipedia, GitHub and GitLab agents were about as good without one and used fewer tokens.
+
+<sub>Small test, December 2026: two jobs per website, each done once with and once without the map by the same AI model, after the maps had been improved in earlier rounds. Both found the same main answers. *One Kiwi job without the map was blocked by the site before it finished; Kiwi's search command was corrected after the test. Sentry, Clarity and Amplitude have not been tested.</sub>
+
 ## What it is for
 
 **One agent doing one job for you,** as you would do it yourself: "book me a flat in Riga for the weekend". It opens the site, looks at a few pages, shows you what it found, and asks before it books or pays.
@@ -73,11 +88,15 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 | Site | Tasks |
 |---|---|
 | [github.com](sites/github.com/map.md) | [find a release's date and files](sites/github.com/tasks/find-release-file.md), [see who last changed a file](sites/github.com/tasks/find-last-change.md), [create a repo](sites/github.com/tasks/create-repo.md), [upload files](sites/github.com/tasks/upload-files.md), [publish a release](sites/github.com/tasks/publish-release.md), [rename a repo](sites/github.com/tasks/rename-repo.md), [make a repo public](sites/github.com/tasks/make-repo-public.md) |
-| [gitlab.com](sites/gitlab.com/map.md) | [list someone's merged work in a period](sites/gitlab.com/tasks/list-merged-work.md), [count changed lines](sites/gitlab.com/tasks/count-changed-lines.md) |
+| [gitlab.com](sites/gitlab.com/map.md) | [list someone's merged work in a period](sites/gitlab.com/tasks/list-merged-work.md) and count the changed lines |
 | [sentry.io](sites/sentry.io/map.md) | [what is broken right now?](sites/sentry.io/tasks/find-what-is-broken.md), [find one person's errors](sites/sentry.io/tasks/find-persons-errors.md), [when did it start?](sites/sentry.io/tasks/find-when-it-started.md), [what an error means](sites/sentry.io/tasks/explain-an-error.md) |
 | [clarity.microsoft.com](sites/clarity.microsoft.com/map.md) | [save a segment](sites/clarity.microsoft.com/tasks/save-segment.md), [create a funnel from pages](sites/clarity.microsoft.com/tasks/create-funnel.md), [see where people click in vain](sites/clarity.microsoft.com/tasks/find-dead-clicks.md), [add something to the watchlist](sites/clarity.microsoft.com/tasks/add-to-watchlist.md) |
 | [amplitude.com](sites/amplitude.com/map.md) | [get a number](sites/amplitude.com/tasks/get-number.md), [see what one user did](sites/amplitude.com/tasks/see-user-activity.md), [find what uses up the event limit](sites/amplitude.com/tasks/find-event-volume.md) |
 | [airbnb.com](sites/airbnb.com/map.md) (**its terms forbid automated tools:** your agent asks you first) | [find a place to stay, or check one listing](sites/airbnb.com/tasks/find-stay.md) |
+| [discovercars.com](sites/discovercars.com/map.md) | [find a rental car](sites/discovercars.com/tasks/find-car.md), with deposits, card rules and border fees |
+| [airbaltic.com](sites/airbaltic.com/map.md) | [find flights and fares](sites/airbaltic.com/tasks/find-flights.md), with bags, changes and refunds |
+| [kiwi.com](sites/kiwi.com/map.md) | [find flights](sites/kiwi.com/tasks/find-flights.md) across airlines, with bags in the price |
+| [ss.lv](sites/ss.lv/map.md) | [find ads](sites/ss.lv/tasks/find-ads.md): cars, flats, houses, jobs and more in Latvia |
 | [wikipedia.org](sites/wikipedia.org/map.md) | [read about a topic](sites/wikipedia.org/tasks/read-topic.md), [get the key facts](sites/wikipedia.org/tasks/get-key-facts.md), [read one section](sites/wikipedia.org/tasks/read-one-section.md), [same article in another language](sites/wikipedia.org/tasks/switch-language.md) |
 
 ## Add a site
