@@ -60,16 +60,16 @@ The agent always asks you before it buys, sends, deletes or publishes anything.
 
 ## Sites
 
-Each file has a map of the site and tasks with the shortest reliable steps.
+Each website is a folder: one map, and one small file per task. The agent opens the map and only the task it needs, so it stays fast.
 
 | Site | Tasks |
 |---|---|
-| [github.com](sites/github.com.md) | create a repo, upload files, publish a release, rename a repo, make it public |
-| [gitlab.com](sites/gitlab.com.md) | list merged work, count changed lines |
-| [sentry.io](sites/sentry.io.md) | see what is broken, find a person's errors, when it started, what an error means |
-| [clarity.microsoft.com](sites/clarity.microsoft.com.md) | save a segment, create a funnel, find dead clicks, use the watchlist |
-| [amplitude.com](sites/amplitude.com.md) | get a number, see what a user did, find what uses up the limit |
-| [wikipedia.org](sites/wikipedia.org.md) | read about a topic, get key facts, read one section, switch language |
+| [github.com](sites/github.com/map.md) | [create a repo](sites/github.com/tasks/create-repo.md), [upload files](sites/github.com/tasks/upload-files.md), [publish a release](sites/github.com/tasks/publish-release.md), [rename a repo](sites/github.com/tasks/rename-repo.md), [make a repo public](sites/github.com/tasks/make-repo-public.md) |
+| [gitlab.com](sites/gitlab.com/map.md) | [list someone's merged work in a period](sites/gitlab.com/tasks/list-merged-work.md), [count changed lines](sites/gitlab.com/tasks/count-changed-lines.md) |
+| [sentry.io](sites/sentry.io/map.md) | [what is broken right now?](sites/sentry.io/tasks/find-what-is-broken.md), [find one person's errors](sites/sentry.io/tasks/find-persons-errors.md), [when did it start?](sites/sentry.io/tasks/find-when-it-started.md), [what an error means](sites/sentry.io/tasks/explain-an-error.md) |
+| [clarity.microsoft.com](sites/clarity.microsoft.com/map.md) | [save a segment](sites/clarity.microsoft.com/tasks/save-segment.md), [create a funnel from pages](sites/clarity.microsoft.com/tasks/create-funnel.md), [see where people click in vain](sites/clarity.microsoft.com/tasks/find-dead-clicks.md), [add something to the watchlist](sites/clarity.microsoft.com/tasks/add-to-watchlist.md) |
+| [amplitude.com](sites/amplitude.com/map.md) | [get a number](sites/amplitude.com/tasks/get-number.md), [see what one user did](sites/amplitude.com/tasks/see-user-activity.md), [find what uses up the event limit](sites/amplitude.com/tasks/find-event-volume.md) |
+| [wikipedia.org](sites/wikipedia.org/map.md) | [read about a topic](sites/wikipedia.org/tasks/read-topic.md), [get the key facts](sites/wikipedia.org/tasks/get-key-facts.md), [read one section](sites/wikipedia.org/tasks/read-one-section.md), [same article in another language](sites/wikipedia.org/tasks/switch-language.md) |
 
 ## Add a site
 
