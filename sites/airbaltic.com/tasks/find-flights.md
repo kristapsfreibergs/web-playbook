@@ -1,6 +1,6 @@
 # Find flights and fares
 
-airbaltic.com · 3 commands: open, read, close · checked 2026-12-24 · traps: [map](../map.md)
+airbaltic.com · 3 commands: open, read, close · checked 2026-12-24 · traps: [map](../map.md) · **ask the user about the terms first**
 
 - **Ask:** from, to, dates, how many people, which bags, whether it must be possible to change or refund
 - **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
