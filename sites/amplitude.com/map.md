@@ -38,10 +38,8 @@ Chart builder, cohorts, dashboards, experiments.
 
 ## Tasks
 
-Open only the one you need. No effect listed? That is not a promise that it is safe: judge by what the steps do.
-
 | Task | Effect | File |
 |---|---|---|
-| Get a number |  | [tasks/get-number.md](tasks/get-number.md) |
-| See what one user did |  | [tasks/see-user-activity.md](tasks/see-user-activity.md) |
-| Find what uses up the event limit |  | [tasks/find-event-volume.md](tasks/find-event-volume.md) |
+| Get a number | only looks | [tasks/get-number.md](tasks/get-number.md) |
+| See what one user did | only looks | [tasks/see-user-activity.md](tasks/see-user-activity.md) |
+| Find what uses up the event limit | only looks | [tasks/find-event-volume.md](tasks/find-event-volume.md) |
