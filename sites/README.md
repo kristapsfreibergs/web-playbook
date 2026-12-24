@@ -11,6 +11,7 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 | [rejseplanen.dk](rejseplanen.dk/map.md), rejseplan.dk | Denmark | plan a trip by train, bus, metro or ferry (no prices) |
 | [tpilet.ee](tpilet.ee/map.md) | Estonia, to Latvia, Lithuania and nearby | find buses and prices |
 | [vr.fi](vr.fi/map.md) | Finland | find trains and prices |
+| [service-public.gouv.fr](service-public.gouv.fr/map.md) | France | read guides to paperwork, find public offices and their opening hours |
 | [arbeitsagentur.de](arbeitsagentur.de/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Germany | find jobs and apprenticeships, read the ads |
 | [bkk.hu](bkk.hu/map.md) | Hungary (Budapest) | plan a trip by public transport, with ticket prices |
 | [daft.ie](daft.ie/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Ireland | find homes to rent or buy, or a room, and read the ads: bills, pets, lease, energy rating, offers |
