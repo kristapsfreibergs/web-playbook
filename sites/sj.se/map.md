@@ -16,22 +16,23 @@ Trains in Sweden and to Oslo, also those of other companies, and connecting buse
 
 ## Ticket rules
 
-- **Non-rebookable:** no change, no money back.
-- **Rebookable:** change before departure, same route. Fee 4% of the ticket price with SJ, 7% with other companies, plus any price difference.
-- **Refundable:** cancel before departure. Same fees. ([rules](https://www.sj.se/en/about-sj/terms-and-conditions/terms-and-conditions-of-purchase), part G)
-- **Acute illness:** the full price may come back with a doctor's certificate. Other companies' trains can have different rules.
+Read 2026-12-24 ([terms](https://www.sj.se/en/about-sj/terms-and-conditions/terms-and-conditions-of-purchase), [FAQ](https://www.sj.se/en/customer-service/frequently-asked-questions)). Other companies can differ.
+
+- **Change, money back:** the command prints rules and sums.
+- **Discounts:** up to 25 and students 15%, seniors from 65. Two children up to 15 with someone older: 5 SEK each on SJ Regional, 15% of the adult price on fast trains. Age 0-1 free on the lap.
+- **Late** ([rights, form](https://www.sj.se/en/about-sj/terms-and-conditions/rights-in-the-event-of-a-delay)): 60 minutes 25% back, 120 minutes 50%. Trains running under 150 km: 20 minutes 50%, 40 minutes 75%, 60 minutes 100%.
+- **Luggage:** 2 bags (80x50x35 cm, 20 kg), 1 small. **Bicycle:** only folded or bagged (140x85x30 cm, 25 kg).
 
 ## Traps
 
-- **Never click "Continue" on the ticket page,** also not to reach the return trip: SJ then starts a booking and assigns seats.
-- **Prices are for everyone together.** The list shows only the cheapest class and ticket type. The cheapest train there can be dearer than another with a refundable ticket.
-- **Prices load only for trains on the screen.**
-- **Early trains are hidden** behind "Previous journeys".
-- **Station names must be exact:** `Göteborg Central`, `Kiruna station`. Otherwise you land on an empty form. The command then prints the right names.
-- **A past day silently becomes today.** The command says so.
-- **"NOT ON SALE YET":** the train is planned, but tickets come later.
-- **A train trip can contain a bus,** sometimes from another station nearby.
+- **Never click "Continue" on the ticket page,** also not for the return trip: SJ then starts a booking and assigns seats.
+- **Prices are for everyone together,** cheapest class and type. With a refundable ticket another train can be cheapest.
+- **By hand:** prices load only on the screen, early trains hide under "Previous journeys".
+- **Station names must be exact.** The command prints the right ones.
+- **A past day silently becomes today.**
+- **Some companies are missing:** say so.
+- **`[BUS]`:** a part goes by bus, sometimes from another station.
 
 ## Not mapped yet
 
-Return trips in one booking, travel cards, pets, wheelchair, promotional codes, delays of a single train.
+Return trips in one booking, travel cards, wheelchair, promotional codes, delays of a single train.
