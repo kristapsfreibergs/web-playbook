@@ -6,8 +6,8 @@ vr.fi · 3 commands: open, read, close · checked 2026-12-24, 1 job · traps: [m
   `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/vr" n ".js")}' FILE`
 - **Open the search:** `open "https://www.vr.fi/en/single-ticket-outbound-search-results?from=HKI&to=TKU&outboundDate=2027-01-15"`
   - More people: add `&passengers[0][type]=ADULT&passengers[1][type]=ADULT`
-  - Codes: Helsinki HKI, Helsinki Airport LEN, Tampere TPE, Turku TKU, Oulu OL, Rovaniemi ROI, Jyväskylä JY, Kuopio KUO, Lahti LH, Joensuu JNS, Vaasa VS, Seinäjoki SK, Pori PRI, Kajaani KAJ, Lappeenranta LR, Kemi KEM, Kemijärvi KJÄ, Kolari KLI
-  - Another station: `js TAB '(async () => { const j = await (await fetch("/api/trpc/station.getStations?input=%7B%22locale%22%3A%22en-FI%22%7D")).json(); return Object.values((j.result.data.json || j.result.data).stations).map(s => s.name + "=" + s.abbreviation).join(", ") })()'`
+  - Codes: Helsinki HKI, Helsinki Airport LEN, Tampere TPE, Turku TKU, Oulu OL, Rovaniemi ROI, Jyväskylä JY, Kuopio KUO, Lahti LH, Joensuu JNS, Vaasa VS, Seinäjoki SK, Pori PRI, Kajaani KAJ, Lappeenranta LR, Kemi KEM, Kemijärvi KJÄ, Kolari KLI, Savonlinna SL, Mikkeli MI
+  - Another station: on `https://www.vr.fi/en`, close the cookie window (only the necessary ones), click "From", type the name, pick it from the list, choose any "To" and click "Search for journeys". The address then shows the code: `from=MI` is Mikkeli
 - **Read all trains of the day,** at once: `js TAB "Q = {}; $(cat ~/.cdp/vr1.js)"`. Optional: `sort: 'price'`, `direct: true`, `after: '15:00'`, `before: '20:00'` (departure)
 - **Tell the user:** price for everyone, times, changes, and the change and cancel rules from the map
 
