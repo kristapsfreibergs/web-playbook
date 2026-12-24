@@ -1,7 +1,7 @@
 # vr.fi
 
 Checked 2026-12-24 · Chrome, signed out · login: not needed to search
-Rules: robots.txt allows the pages but closes `/api/` to robots, which our lookup of station codes uses: use it only when a code is missing in the task. The [terms](https://www.vr.fi/en/terms-and-conditions) say nothing about automated use. One search at a time.
+Rules: robots.txt allows the pages but closes `/api/`: never call an address there yourself. The page loads its own data from there, as for any visitor; our command only reads what the page shows. The [terms](https://www.vr.fi/en/terms-and-conditions) say nothing about automated use. One search at a time.
 
 Finnish trains. **Never buy or type passenger details:** the user does that.
 
