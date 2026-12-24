@@ -21,23 +21,23 @@ Prefer the file? [Download browser.md](https://github.com/kristapsfreibergs/web-
 
 ## Why use it
 
-Your agent finishes sooner and uses less of your AI allowance (tokens), because it doesn't have to work out the website first. Average per job, without the map → with the map:
+Your agent finishes sooner and uses less of your AI allowance (tokens), because it doesn't have to work out the website first. Average time per job:
 
-| Website | Where | Tokens | Time | Reduction | Steps |
-|---|---|---|---|---|---|
-| **DiscoverCars:** rental cars | worldwide | 129,000 → **57,500** | 7 min 5 s → **1 min 30 s** | **55%** tokens, **79%** time | 66 → **11** |
-| **yr.no:** weather | worldwide | 77,400 → **49,400** | 1 min 50 s → **58 s** | **36%** tokens, **47%** time | 32 → **8** |
-| **STIB:** public transport | Brussels | 109,600 → **59,800** | 6 min 2 s → **3 min 29 s** | **45%** tokens, **42%** time | 109 → **15** |
-| **piearsta.lv:** doctor appointments | Latvia | 89,100 → **60,100** | 4 min 21 s → **2 min 15 s** | **33%** tokens, **48%** time | 81 → **21** |
-| **Wikipedia** | worldwide | 53,300 → **49,800** | 42 s → **36 s** | **7%** tokens, **15%** time | 8 → **8** |
+| Website | Without the map | With the map | Tokens saved | Steps saved |
+|---|---|---|---|---|
+| **DiscoverCars:** rental cars worldwide | 7 min 5 s | **1 min 30 s** | **55%** | 83% |
+| **STIB:** public transport in Brussels | 6 min 2 s | **3 min 29 s** | **45%** | 86% |
+| **yr.no:** weather worldwide | 1 min 50 s | **58 s** | **36%** | 76% |
+| **piearsta.lv:** doctors in Latvia | 4 min 21 s | **2 min 15 s** | **33%** | 74% |
+| **Wikipedia** | 42 s | **36 s** | **7%** | none |
 
 The more a website hides behind clicks, and the less agents know it, the more a map helps. On famous sites such as Wikipedia it helps little.
 
-**Small, cheaper AI models gain too.** Claude Haiku looked for a cardiologist on piearsta.lv: 107,900 → **51,400** tokens, 3 min 5 s → **2 min 14 s**, 58 → **13** steps (one test; the agent with the map missed one of the three earliest times).
+**Smaller, cheaper AI models gain too.** In one test, Claude Haiku needed 52% fewer tokens and 13 steps instead of 58 to find a cardiologist on piearsta.lv, though it missed one of the three earliest times.
 
 **Maps get better, too.** In version 1.15 we rebuilt 30 of them. Compared with the maps before, they save another 26% of tokens and 37% of time.
 
-<sub>Small tests, December 2026, with the same AI model on both sides (Claude Opus, except for the Haiku test). The table: 2 to 6 jobs per website, each done once with and once without the map. STIB, piearsta.lv, yr.no and Wikipedia count every round of the last test, also lost ones; DiscoverCars counts the two jobs after its map was corrected. Steps are commands to the browser. The rebuilt maps: 66 pairs of old against new, 1 to 5 per website; 62 needed fewer tokens. Not every answer was better: some new maps missed something at first and were then corrected, and not every correction was tested again. Each task file says how many jobs its present version has passed.</sub>
+<sub>Small tests, December 2026, with the same AI model on both sides (Claude Opus, except for the Haiku test). The table: 2 to 6 jobs per website, each done once with and once without the map. STIB, piearsta.lv, yr.no and Wikipedia count every round of the last test, also lost ones; DiscoverCars counts the two jobs after its map was corrected. Steps are the commands an agent gives its browser, on average 8 to 109 without a map. The rebuilt maps: 66 pairs of old against new, 1 to 5 per website; 62 needed fewer tokens. Not every answer was better: some new maps missed something at first and were then corrected, and not every correction was tested again. Each task file says how many jobs its present version has passed.</sub>
 
 ## What it is for
 
