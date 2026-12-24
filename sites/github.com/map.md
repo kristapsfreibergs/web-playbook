@@ -55,12 +55,10 @@ Issue and pull request pages in detail, Actions runs, organisations, Gists, sear
 
 ## Tasks
 
-Open only the one you need. No effect listed? That is not a promise that it is safe: judge by what the steps do.
-
 | Task | Effect | File |
 |---|---|---|
-| Find a release's date and files |  | [tasks/find-release-file.md](tasks/find-release-file.md) |
-| See who last changed a file, and when |  | [tasks/find-last-change.md](tasks/find-last-change.md) |
+| Find a release's date and files | only looks | [tasks/find-release-file.md](tasks/find-release-file.md) |
+| See who last changed a file, and when | only looks | [tasks/find-last-change.md](tasks/find-last-change.md) |
 | Create a repo | changes, others see it if public | [tasks/create-repo.md](tasks/create-repo.md) |
 | Upload files | changes, others see it if the repo is public | [tasks/upload-files.md](tasks/upload-files.md) |
 | Publish a release | changes, others see it if the repo is public | [tasks/publish-release.md](tasks/publish-release.md) |
