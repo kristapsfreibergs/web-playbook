@@ -19,6 +19,14 @@ Prefer the file? [Download browser.md](https://github.com/kristapsfreibergs/web-
 
 **Good to know:** the agent acts as you on any site you log in to in its browser. Log in only where you want its help.
 
+## What it is for
+
+**One agent doing one job for you,** as you would do it yourself: "book me a flat in Riga for the weekend". It opens the site, looks at a few pages, shows you what it found, and asks before it books or pays.
+
+- **For:** personal use, or a company's own work, with your own account.
+- **Not for scraping:** no collecting data in bulk, no copying of websites, no price monitoring, no fleets of agents or accounts working through a site.
+- **The website's rules still apply,** even to one agent. Where they forbid agents, yours is told to show you that and ask first.
+
 ## How it works
 
 ```mermaid
