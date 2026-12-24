@@ -1,26 +1,25 @@
-# Find ads in any category, and read them
+# Find anything else: jobs, services, trucks, farm machines, hobby
 
-ss.lv · 2 commands: run, close · checked 2026-12-24, 3 jobs, last fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
+ss.lv · 2 commands: run, close · checked 2026-12-24, 3 jobs with earlier versions, last fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **The search address:** `https://www.ss.lv/lv/real-estate/flats/riga/teika/hand_over/`: section, place or model, then the kind of ad: `sell/`, `hand_over/` (for rent), `buy/` (wanted). Sections: [map](../map.md)
-  - Not sure of a name? Guess: the command corrects it or lists what there is. Whole town: `riga/all`
-  - No section known, or a thing? Search all ads by Latvian words: `https://www.ss.lv/lv/search-result/sell/?q=jumta+kaste`. The result names the sections
-- **Search and read:** `run ss.lv/find-ads new "ADDRESS" "Q = {price: [null, 450], rooms: [2, 3], read: 4, find: ['pets', 'balcony']}"`. Optional:
-  - `[from, to]`, `null` = no limit, one value = exactly that. Homes: `price`, `rooms`, `size` (m²), `floor`, `series`, `notTop: true`. Cars: `price`, `year`, `engine` (litres), `mileage` (km), `fuel: 'diesel'`, `gearbox: 'automatic'`, `body: 'estate'`, `colour`. Others: `filter: {'LATVIAN NAME': value}`
-  - `also: ['Purvciems', 'Jugla']`: at most 2 more districts or models beside the one in the address
-  - `per`: rent is by the month unless `'day'`, `'week'` or `'any'`
-  - `sort`: `'price'` (default), `'date'`, or a column such as `'mileage'`; `descending: true`
-  - `read`: ads to read in full, cheapest first, at most 8 per run. Put floor, size, year in first
-  - `find`: wishes looked for in the text, by these names: utilities, heating, deposit, fee, pets, furnished, parking, balcony, lift, term, declare, accident, service, inspection, tyres, warranty, delivery, exchange, salary, experience; or a Latvian word
-  - `only`, `skip`: words in the title. `show: 30`: lines of the list. `pages: 6`: list pages read, at most (4)
-- **More from the same tab,** without a new search: `run ss.lv/find-ads TAB - "Q = {ads: ['ID1', 'ID2'], text: 3500}"`, or the same `Q` again = the next ads
-- **Enough:** one search compares price, size, year and the other columns of every ad it says it read. Cheapest first, doubles merged.
-  - Three that fit: stop, no search to confirm. A wish stands only in the text: read more ads, don't search again
-  - ONE more search is worth it when `NEXT` names your case: few fit, or dearer ones count too
-  - **At most 16 ads and 6 list pages for one question.** The command stops there; in a new tab hand the count on: `opened: 8`
-- **"NOT FOUND"** = no usual word found; don't guess, let the user ask
-- The command sends the site's own filter form (POST); it changes nothing
-- **Tell the user:** price and what comes on top, the details they asked for, what it doesn't say, its date, company or not, link, how many ads were compared. The user contacts the seller
+- For cars, homes, motorcycles, bicycles, phones and household things take their own task: shorter
+- **The search address:** `https://www.ss.lv/lv/SECTION/.../sell/`, sections in the [map](../map.md). A level without ads lists its sections. A wrong name is corrected
+  - **Jobs:** `/lv/work/are-required/` + profession, such as `cashier/` (no kind). People looking for work: `/lv/work/i-search-for-work/`
+  - Trucks, campers `/lv/transport/cargo-cars/`, farm machines `/lv/agriculture/agricultural-machinery/`, sport `/lv/entertainment/sports/`, car repair `/lv/transport/service-centers-and-checkup/`
+  - **By Latvian words in all ads:** `https://www.ss.lv/lv/search-result/sell/?q=jumta+kaste`
+- **Search and read:** `run ss.lv/find-ads new "ADDRESS" "Q = {price: [null, 450], read: 4}"`. Optional:
+  - `price`, `year`, `state`, `make`, `size`, or `filter: {'LATVIAN NAME': value}`. A wrong name: the command lists what there is
+  - `per: 'day'`, `'week'`, `'month'` or a unit
+  - `[from, to]`, `null` = no limit · `also: [...]`: 2 more places or models · `days`: last 1, 2 or 5 days
+  - `sort`: `'date'` or a column, else cheapest first · `descending: true` · `show: 30` lines · `only`, `skip`: words in the list line
+  - `read`: ads in full, at most 8 per run
+  - `find`: wishes in the text: salary, experience, delivery, faults, warranty, service, and the words of the other tasks, or a Latvian word
+- **More, same tab:** pick by title from the list, not just the cheapest: `run ss.lv/find-ads TAB - "Q = {ads: ['ID1', 'ID2'], text: 3500}"`
+- **Enough:** one search compares the columns of all ads it read. Three that fit: stop. A wish stands only in the text: read more ads, don't search again. ONE more search if `NEXT` names your case. Limit: 8 list pages, 16 ads per question; new tab: `opened: 8`
+- **"NOT FOUND"** = no usual word found: let the user ask. The command sends the site's own filter form (POST); it changes nothing
+- Price fair? Task `check-price`. Side by side? Task `compare-ads`
+- **Jobs:** no price column: pay stands in the title or text; the same text for many towns is one employer with several places. `only: 'Rīg'` keeps titles that name the town
+- **Tell the user:** price and what comes on top, the details they asked for, what the ad doesn't say, its date, company or not, `SIGNS`, link, how many ads were compared.
 
 <!-- code -->
 ## Without `run`
