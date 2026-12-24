@@ -1,7 +1,7 @@
 # tpilet.ee
 
 Checked 2026-12-24 · Chrome, signed out · login: not needed to search
-Rules: robots.txt allows agents, and the terms we read say nothing about automated use. One search at a time.
+Rules: there is no robots.txt, and the [ticket rules](https://www.tpilet.ee/rules-for-ticket-sales) say nothing about automated use. One search at a time.
 
 Buses in Estonia and to nearby countries, from many bus companies. **Never buy or type passenger details:** the user does that.
 
@@ -28,3 +28,7 @@ Buses in Estonia and to nearby countries, from many bus companies. **Never buy o
 - "0 trips" can mean that the page is still loading. The command waits.
 - **Trips with changes are hidden** behind the filter "Multiple legs".
 - Ignore "Add to cart".
+
+## Not mapped yet
+
+The timetable page, trips with changes, discounts, buying and returning.
