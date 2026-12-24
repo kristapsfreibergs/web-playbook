@@ -41,9 +41,9 @@ All web pages (projects, issues, merge requests, pipelines, settings).
 
 ## Tasks
 
-Open only the one you need.
+Open only the one you need. No effect listed? That is not a promise that it is safe: judge by what the steps do.
 
-| Task | Steps | File |
+| Task | Effect | File |
 |---|---|---|
-| List someone's merged work in a period | 2 | [tasks/list-merged-work.md](tasks/list-merged-work.md) |
-| Count changed lines | 2 | [tasks/count-changed-lines.md](tasks/count-changed-lines.md) |
+| List someone's merged work in a period ("what did they get done?") |  | [tasks/list-merged-work.md](tasks/list-merged-work.md) |
+| Count changed lines |  | [tasks/count-changed-lines.md](tasks/count-changed-lines.md) |
