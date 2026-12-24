@@ -15,11 +15,13 @@ Rules: robots.txt asks crawlers to use the [API](https://docs.github.com). Use t
 | `R/upload` (empty repo), `R/upload/main/FOLDER` | upload files, creates folders | `R` |
 | `R/new/main?filename=&value=` | new file, prefilled (short text) | file page |
 | `R/raw/HEAD/FILE` | plain file contents | |
+| `R/commits/HEAD/FILE` | history of one file; `HEAD` = main branch, whatever its name | commits, pull requests |
 | `R/commits/main/`, `R/branches`, `R/tags`, `R/activity` | history | |
 | `R/issues`, `R/labels`, `R/milestones` | issues | `R/issues/new/choose` |
 | `R/pulls`, `R/compare` | pull requests, start a new one | |
 | `R/actions`, `R/projects`, `R/security`, `R/pulse` | automation, boards, security, insights | |
 | `R/releases` | all releases | `R/releases/tag/TAG`, `R/releases/edit/TAG` |
+| `R/releases/expanded_assets/TAG` | the files of one release | downloads |
 | `R/releases/new?tag=&title=&body=` | new release, prefilled | `R/releases/tag/TAG` |
 | `R/releases/latest/download/FILE` | newest version of a release file | download |
 | `R/settings` | rename, features, visibility, archive, delete | `/access`, `/branches`, `/rules`, `/hooks`, `/pages`, `/keys`, `/environments` |
@@ -33,6 +35,7 @@ Rules: robots.txt asks crawlers to use the [API](https://docs.github.com). Use t
 | `#upload-manifest-files-input` | upload field |
 | `input[name=message]` | commit message on the upload page |
 | `#releases-upload` | release file field |
+| `relative-time[datetime]` | exact time (its `datetime`, in UTC) |
 | `[data-testid=star-button]`, `[data-testid=fork-button]` | star, fork |
 
 Forms carry a hidden `authenticity_token`, so submit them by clicking, not by calling their address.
@@ -43,6 +46,7 @@ Forms carry a hidden `authenticity_token`, so submit them by clicking, not by ca
 - **Uploads:** one file at a time. Wait until the page no longer says "Uploading".
 - **Upload hangs (macOS):** the browser may not read Desktop, Documents or Downloads. Copy the file to `~/.cdp/` and reload.
 - **Release files:** attaching one saves a draft at once, without any click.
+- **Release page:** it shows no files at first, they load later. Its first `relative-time` is the release date; a later one can be the signature check.
 - **After "Commit changes":** wait until the address no longer contains `/upload`.
 
 ## Not mapped yet
@@ -55,6 +59,8 @@ Open only the one you need. No effect listed? That is not a promise that it is s
 
 | Task | Effect | File |
 |---|---|---|
+| Find a release's date and files |  | [tasks/find-release-file.md](tasks/find-release-file.md) |
+| See who last changed a file, and when |  | [tasks/find-last-change.md](tasks/find-last-change.md) |
 | Create a repo | changes, others see it if public | [tasks/create-repo.md](tasks/create-repo.md) |
 | Upload files | changes, others see it if the repo is public | [tasks/upload-files.md](tasks/upload-files.md) |
 | Publish a release | changes, others see it if the repo is public | [tasks/publish-release.md](tasks/publish-release.md) |
