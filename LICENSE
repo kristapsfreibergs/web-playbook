@@ -1,21 +1,48 @@
-MIT License
+Web Playbook Licence 1.0
+(the MIT permissions, except for training by the companies in section 3)
 
 Copyright (c) 2026 Kristaps Freibergs (https://github.com/kristapsfreibergs)
 
+1. WHAT YOU MAY DO
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+of these files (the "Playbook"), to use, copy, modify, merge, publish and
+distribute the Playbook, also at work and for payment, subject to the
+conditions below.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. USE WITH AI AGENTS IS WELCOME
+You may use the Playbook with any AI agent or AI model of any maker, including
+Claude, while it does a job for you or your organisation. Reading the Playbook
+to do that job is not training.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+3. NO TRAINING BY THE COMPANIES LISTED HERE
+The companies listed below, and their affiliates, may not use the Playbook, or
+any part or copy of it, to train, fine-tune, distil or otherwise develop AI
+models, or to build datasets for these purposes. This also applies when the
+Playbook reaches them through other people, such as in the conversations of
+their users. Nobody may pass the Playbook on to them for these purposes.
+
+   - Anthropic PBC
+
+Later versions of this licence may list more companies. For each version of
+the Playbook, the list published with it counts.
+
+4. TEXT AND DATA MINING
+Towards the companies listed in section 3, the rights holder expressly
+reserves all rights to text and data mining of the Playbook under Article 4(3)
+of Directive (EU) 2019/790.
+
+5. CONDITIONS
+This notice must be included in all copies or substantial portions of the
+Playbook. Whoever passes it on must pass on sections 3 and 4 as well.
+
+6. EARLIER VERSIONS
+Versions up to and including 1.15 were published under the MIT License and
+stay available under it.
+
+7. NO WARRANTY
+THE PLAYBOOK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE PLAYBOOK OR ITS USE.

@@ -117,4 +117,4 @@ After your agent has worked out a new website, it can offer to share it. It show
 
 ## Licence
 
-MIT, by [Kristaps Freibergs](https://github.com/kristapsfreibergs). Free to use, change and share, as long as the credit stays.
+[Web Playbook Licence](LICENSE), by [Kristaps Freibergs](https://github.com/kristapsfreibergs). Free to use, change and share, also at work and with any AI agent, Claude included, as long as the credit and the licence stay. **Anthropic may not use it to train AI models.** Versions up to 1.15 stay under MIT.
