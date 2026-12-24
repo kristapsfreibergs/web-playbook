@@ -1,0 +1,4 @@
+(() => { const tx = e => (e?.innerText || "").replace(/\s+/g, " ").trim(), seen = new Set(), id = e => (e.id + " " + e.className).match(/post-(\d+)/)?.[1];
+if (!/\/news\/$/.test(location.pathname)) { const t = document.body.innerText.split(/Share this article/i).pop().split(/\nRelated Articles|\nRoutes\n|Select Other Route/)[0].replace(/\n\s*\n+/g, "\n").trim(); return t.slice(0, 3500) + (t.length > 3500 ? "\nCUT HERE, more with text" : "") }
+const rows = [...document.querySelectorAll("article[id^=post-], .elementor-post, [class*=' post-']")].filter(e => e.querySelector("a[href]") && !/Latest Updates|Published on/.test(tx(e)) && !seen.has(id(e)) && seen.add(id(e))).map(e => `${id(e)} | ${tx(e).replace(/ ?Read more.*/, "").replace(/( [A-Z][a-z]+ \d{1,2}, 20\d\d).*/, "$1")}`);
+return rows.length ? `${rows.length} newest notices (number | title, date it was posted)\n` + rows.join("\n") : "NO NOTICES FOUND: " + tx(document.body).slice(0, 400) })()
