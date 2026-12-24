@@ -1,50 +1,34 @@
 # Plan a trip
 
-jakdojade.pl · 3 commands: open, read, close · checked 2026-12-24, 1 job · traps: [map](../map.md)
+jakdojade.pl · 2 commands: run, close · checked 2026-12-24, 2 jobs (before the last changes (places, ages)) · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/jakdojade" n ".js")}' FILE`
-- **Open the search:** `open "https://jakdojade.pl/CITY/FROM/TO?d=05.01.27&h=08:30&ia=true"`
+- **The search address:** `https://jakdojade.pl/CITY/FROM/TO?d=05.01.27&h=08:30&ia=true`
   - `d=DD.MM.YY`, `h` = time. `ia=true` = be there by that time; without it: leave after
   - `CITY` without Polish letters: `warszawa`, `krakow`, `wroclaw`, `poznan`, `lodz`, `gdansk` (also Gdynia and Sopot), `katowice`, `lublin`, `zielona_gora`
   - `FROM` and `TO` in Polish, as a stop, a street with number, or a sight: `Dworzec%20Centralny`, `Piłsudskiego%20105`, `Hala%20Stulecia`
-- **Read the trips,** at once: `js TAB "Q = {}; $(cat ~/.cdp/jakdojade1.js)"`. It also opens the best trip: stops, walks, changes, and platforms if the site has them ("ON" at a stop is probably a request stop). Optional:
-  - `open: ['08:19', '08:07 tram 4']` = show these trips instead, by departure (the time before "->")
-  - Least walking? The list shows only the first and last walk; `open` two or three trips to see the walks at changes
-  - `later: 2`, `earlier: 2` = load more (about 3 trips each)
-  - `options: ['Convenient']` = more time to change and less walking: **use it for anyone slow or with luggage.** Also 'Fast', 'Avoid changes' (a wish, some trips with a change stay), 'Only low-floor', 'Avoid buses'. It switches exactly these on and all others off; `[]` = back to normal
-- **Way back or another trip?** `nav TAB "address"`, then read. For more trips or details of the same search, just read again
-- **Check the lines "From" and "To":** the right place? STOP_GROUP is a stop, POI a sight or building, ADDRESS a street. With a stop, the walk to the building isn't counted: add some minutes, or search with the building's address
-- **Tell the user:** when to set off, lines, where to change, when they are there, and that these are planned times. The ticket button shows a price for one ticket, but not which one: say so
+- **Search and read:** `run jakdojade.pl/plan-trip new "ADDRESS" "Q = {people: 2}"`. It opens the best trip and a reserve: stops, platforms, walks, changes (`SHORT` = under 3 minutes to spare), the ticket and the price for everyone. All optional:
+  - `after`, `before` (they set off), `arriveBy`: '23:15'. `before: '00:30'` = after midnight. They also decide how much is loaded (else about 8 trips)
+  - `direct: true`, `changes: 1` (at most), `sort: 'walk'`, `'duration'` or `'changes'`, `people` (adults), `ages: [72, 40]` instead with old people or children (who rides free, proof, sum; five cities), `day: '2027-01-05'` (checks the address), `max: 99`
+  - `details: 4` = open that many trips; `0` = only the list
+  - `options: ['Convenient']` = more time to change and less walking: **put it in the first search if slow or with luggage.** Also 'Fast', 'Avoid changes' (a wish), 'Only low-floor', 'Avoid buses'. All others go off; `[]` = back to normal.
+- **Other trips of the same list,** no new search: `run jakdojade.pl/plan-trip TAB - "Q = {trip: ['08:19', '08:07 tram 4']}"` (times before "->")
+- **Way back or another trip:** `TAB` instead of `new`, with the new address
+- **Enough:** one search answers when to set off, lines, changes, walking, arrival and ticket, One MORE search is worth it when:
+  - a line with `!` asks for it: wrong place, or run its `CHECK`
+  - no change is the wish and `NEXT` offers it: the normal list can hide direct trips
+  - least walking is the wish and you searched without 'Convenient'
+  - else only what `NEXT` prints for a wish the user has. Then stop
+- **Right place?** Compare full name, district and first and last stop in `From` and `To` with what the user means
+  - A sight: try name plus city. `ZOO` gave a tram stop, `ZOO Wrocław` the zoo, but `ZOO Warszawa` stayed a stop: then use the full street and number
+  - A street: first name too. `Wróblewskiego 1` gave a square, `Zygmunta Wróblewskiego 1` the street
+- **Tell the user:** when to set off, lines and direction, where to change, walking, when they are there, a reserve, ticket and where to buy it, planned times only
 
-```js
-(async Q => { const $$ = (s, e = document) => [...e.querySelectorAll(s)], nap = ms => new Promise(r => setTimeout(r, ms)), T = e => (e?.innerText || "").replace(/\s+/g, " ").trim(), one = (s, e) => $$(`[data-testid=${s}]`, e)[0], ROWS = () => $$("[data-testid=routes-list-route-item]"), until = async (f, k = 80) => { for (let i = 0; i < k && !f(); i++) await nap(250); return f() }, body = () => T(document.body), bad = () => /We have a problem|Try again|Nothing found/i.test(body()), still = async () => { let a = "", b = body(); for (let i = 0; i < 20 && a != b; i++) { await nap(350); a = b; b = body() } };
-const goBack = async () => { const b = one("route-details-back-button"); if (b) { ($$("button", b)[0] || b).click(); await until(() => !one("route-details-back-button") && ROWS().length, 24); await still() } }; await goBack();
-await until(() => ROWS().length || bad());
-if (Q.options) { one("search-options-button")?.click(); await until(() => $$("[role=switch]").length, 24); await nap(300); const seen = [], hit = (l, o) => l.toLowerCase().includes(o.toLowerCase());
- for (const s of $$("[role=switch]")) { const l = T(document.getElementById(s.getAttribute("aria-labelledby"))) || T(s.closest("mat-slide-toggle")?.parentElement); seen.push(l); if ((s.getAttribute("aria-checked") == "true") != Q.options.some(o => hit(l, o))) { s.click(); await nap(200) } }
- const kind = ["Convenient", "Fast"].find(k => Q.options.some(o => o.toLowerCase() == k.toLowerCase())) || "Optimal", pace = $$("[role=radio]").find(e => (T(e) + e.getAttribute("aria-label")).includes(kind)); if (pace) seen.push(kind); if (pace?.getAttribute("aria-checked") == "false") { pace.click(); await nap(200) }
- $$("button").find(b => T(b) == "Done")?.click(); await nap(1200); await until(() => ROWS().length || bad()); const miss = Q.options.filter(o => !seen.some(l => hit(l, o))); if (miss.length) return `NO SUCH OPTION: ${miss}. This city has: ${seen.join(" | ")}` }
-await still(); const asked = new URL(performance.getEntriesByType("navigation")[0].name).searchParams, a = new URLSearchParams(location.search), day = a.get("d"), h = a.get("h"), byTime = a.get("ia") == "true", place = k => `${decodeURIComponent(location.pathname.split("/")[k == "f" ? 2 : 3] || "?")} (${a.get(k + "t")} at ${(a.get(k + "c") || "").replace(":", ",")})`;
-if (/^404/.test(document.title)) return "404: no such city address. Find it with the city list, https://jakdojade.pl/lista-miast";
-if (!a.get("fc") || !a.get("tc")) return "PLACE NOT FOUND: the site doesn't know the start or the destination. Check the spelling and the city";
-for (const k of ["d", "h", "ia"]) if (asked.get(k) && asked.get(k) != a.get(k)) return `WRONG DAY OR TIME: the site searched ${day || "today"} ${h || "now"}, the address says ${asked.get("d")} ${asked.get("h")}. Write d=DD.MM.YY&h=HH:MM. Right already? Then the day is too far ahead for this site`;
-const early = " Perhaps the timetable for that day is not out yet: search the same weekday one or more weeks earlier. Trips there? Then give those as a preview and say so."; if (!ROWS().length) return `NO TRIPS SHOWN for ${day || "today"} ${h || ""}.${early} The page says: ` + T(document.querySelector("app-planner") || document.body).slice(0, 500);
-const active = (/(\w+) active options?/.exec(body()) || [""])[0], min = x => +x.slice(0, 2) * 60 + +x.slice(3), clock = m => [m / 60 % 24, m % 60].map(x => String(Math.floor(x)).padStart(2, "0")).join(":"), walk = (e, w) => { const t = T($$(`[id^=route-${w}-walk]`, e)[0]); return 60 * (/(\d+) h/.exec(t)?.[1] || 0) + +(/(\d+) min/.exec(t)?.[1] || 0) };
-const read = r => ({ key: r.id.split("-").slice(0, -5).join("-"), dep: T(one("route-item-departure-time", r)), arr: T(one("route-item-arrival-time", r)), w1: walk(r, "start"), w2: walk(r, "end"), dur: T(one("route-line-additional-info", r)), gone: /departed/i.test(T(r)), text: T(r),
- lines: $$("app-route-vehicle-number", $$(".route-lines", r)[0]).map(v => ((/app-vehicle-type-([a-z-]+?)-icon/.exec(v.innerHTML) || [])[1] || "").replace("subway", "metro") + " " + T(v)).map(x => x.trim()) });
-let all = ROWS().map(read); if (!all.some(r => r.dep)) return `ONLY WALKING for ${day || "today"} ${h || ""}: ${all[0].text}.${early}`; const head = T($$("app-route-header")[0]), start = all[0].key, more = async w => { const x = one(`load-${w}-routes-button`), b = x && ($$("button", x)[0] || x), sig = () => ROWS().map(r => r.id).join(), was = sig(); if (!b) return false; b.click(); await until(() => sig() != was, 24); await still();
- const fresh = ROWS().map(read).filter(r => !all.some(o => o.key == r.key)); all = w == "later" ? [...all, ...fresh] : [...fresh, ...all]; return fresh.length };
-for (let i = 0; i < (Q.earlier ?? (byTime ? 1 : 0)); i++) await more("earlier"); for (let i = 0; i < (Q.later || 0); i++) await more("later");
-const s = all.findIndex(r => r.key == start), H = h ? min(h) : null, rows = all.filter(r => r.dep), at = i => { const [D, M, Y] = day.split(".").map(Number); return new Date(2000 + Y, M - 1, D + i).getDate() }, shown = +(/\b(\d\d?)\b/.exec(head) || [])[1], base = day && shown ? [0, -1, 1, -2, 2, 3, 4, 5].find(i => at(i) == shown) ?? 0 : all[s].dep && H !== null ? (min(all[s].dep) - H > 720 ? -1 : H - min(all[s].dep) > 720 ? 1 : 0) : 0; all[s].day = base;
-for (let i = s + 1; i < all.length; i++) { const p = all[i - 1], r = all[i]; r.day = p.day + (r.dep && p.dep && min(p.dep) - min(r.dep) > 180 ? 1 : 0) } for (let i = s - 1; i >= 0; i--) { const p = all[i + 1], r = all[i]; r.day = p.day - (r.dep && p.dep && min(r.dep) - min(p.dep) > 180 ? 1 : 0) }
-const out = all.map(r => { if (!r.dep) return r.text; const d = min(r.dep), z = min(r.arr) + (min(r.arr) < d ? 1440 : 0), end = z + r.w2 + r.day * 1440;
- r.end = end; r.off = d - r.w1 + r.day * 1440; r.ok = !r.gone && !(byTime && end > H);
- const on = Math.floor(r.off / 1440); return `${on > 0 ? "NEXT DAY " : on < 0 ? "DAY BEFORE " : ""}${r.w1 ? `set off ${clock(d - r.w1 + 1440)}, walk ${r.w1} min, ` : ""}${r.dep} -> ${r.arr}${r.w2 ? `, walk ${r.w2} min` : ""} | THERE ${clock(end + 1440)}${end >= 1440 && on < 1 ? " (after midnight)" : ""} | ${r.dur} | ${r.lines.length - 1} changes | ${r.lines.join(" + ")}${byTime && end > H ? " | TOO LATE" : ""}${r.gone ? " | ALREADY GONE" : ""}` });
-const far = rows.filter(r => r.lines.some(l => /^train (IC|TLK|EIP|EIC|EN)\b/.test(l))).length, warn = far * 2 > rows.length || ((H ?? 0) > 300 && !rows.some(r => !r.day && r.ok)) ? "\nWARNING: mostly long-distance trains, or no trip that fits on the day itself. Perhaps the local timetable for that day is not out yet: compare with the same weekday a week earlier, and call those trips a preview." : ""; const best = all.filter(r => r.ok).sort((x, y) => byTime ? y.off - x.off || x.end - y.end : x.end - y.end || y.off - x.off)[0]; let detail = "";
-for (const o of Q.open ? [].concat(Q.open) : [""]) { const [t, ...w] = o.split(" "), fits = r => r.dep == t && r.lines.join(" + ").includes(w.join(" ")), hit = o ? all.find(fits) : best, name = o || (byTime ? "that leaves last and is still in time" : "that gets there first"); if (!o && !best) { detail += "\n\nNone of these trips fits"; break }
- await goBack(); const find = () => ROWS().find(e => hit ? read(e).key == hit.key : fits(read(e))); let r = find(); for (const way of Q.later ? ["earlier", "later"] : ["later", "earlier"]) for (let i = 0; i < 4 && !r; i++) { await more(way); r = find() }
- if (r) { r.click(); await until(() => one("route-details-back-button") && one("route-part-hour"), 40); await still(); const wm = T(document.body).match(/Walk [\d.,]+ k?m\b/g) || []; detail += `\n\nTRIP ${name} (walks: ${wm.map(x => x.slice(5)).join(" + ") || "none given in metres"}): ` + document.body.innerText.split(/\n+/).map(x => x.trim()).filter(Boolean).join(" | ").replace(/^.*?(?=\| \d\d:\d\d \| [^\d|])/, "").replace(/ \| (Buy ticket|Start \| End).*$/, "") + ` | ${T(one("route-details-ticket-fab"))}` } else detail += `\n\nTRIP ${name} NOT FOUND in the list` }
-const late = out.filter(x => x.includes("| TOO LATE")), list = out.filter(x => !late.includes(x) || late.indexOf(x) < 2);
-return `Searched: ${day || "today"} ${byTime ? "arrive by" : "leave after"} ${h || "now"} (date on the page: ${head || "none = today"})\nFrom ${place("f")}\nTo ${place("t")}\nOptions on: ${["t=1 Convenient", "aac avoid changes", "aab avoid buses", "aax avoid fast lines", "aaz avoid zonal lines", "aol only low-floor"].filter(x => x[0] == "t" ? a.get("t") == "1" : a.get(x.slice(0, 3)) == "true").map(x => x.slice(4)).join(", ") || "none"}${active ? ` (the page says: ${active})` : ""}\n${out.length} trips${late.length > 2 ? `, ${late.length - 2} more that are too late left out` : ""}. THERE = at the destination, with the last walk${warn}\n${list.join("\n")}${detail}` })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [plan-trip-1.js](plan-trip-1.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/jakdojade.pl/tasks/plan-trip-1.js > ~/.cdp/jakdojade1.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/jakdojade1.js)"`. `Q` as in the `run` line
