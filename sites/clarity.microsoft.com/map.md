@@ -1,7 +1,7 @@
 # clarity.microsoft.com
 
 From working notes, last used 2026-10-16 · Chrome · login: Microsoft account, plus an invitation to each project
-Rules: robots.txt keeps crawlers out of `/projects/`; the terms were not checked. Use it only for work in the user's own projects.
+Rules: robots.txt keeps crawlers out of `/projects/`. The [terms](https://clarity.microsoft.com/terms) don't mention automated access; they allow use only for analytics, not for building user profiles. Use it only for work in the user's own projects.
 
 Shows how people use a website: recordings, heatmaps, dead and rage clicks, funnels.
 
