@@ -78,7 +78,9 @@ Sign in  https://example.com/login
 
 | Command | Does |
 |---|---|
-| `open URL` | new tab |
+| `site DOMAIN` | the site's map and task, if someone mapped it. **Always first** |
+| `run SITE/TASK new "URL" "Q = {...}"` | opens the address in a new tab, runs the task's ready command, prints the tab ID and the result. Next search: `run SITE/TASK TAB "URL" "Q = {...}"`. Stay on the page: `-` instead of the URL |
+| `open URL` | new tab, any other page |
 | `click TAB 2` | click [2] |
 | `type TAB 1 "text"` | fill in [1]; also picks dropdown options and dates (YYYY-MM-DD) |
 | `upload TAB 3 file.pdf` | put a file in a file field (often hidden: try `input[type=file]`). On macOS, first copy files from Desktop, Documents or Downloads to `~/.cdp/`, or the upload may hang |
@@ -118,13 +120,12 @@ Actions print the updated page: fields and buttons, but only the first links. **
 
 **Private notes first:** in `~/.web-playbook/` on the user's computer, read `all-sites.md` (choices for every site) and `DOMAIN.md`, if they exist. They hold this user's own projects, preferences, shortcuts and internal sites. Add only what the user told you or agreed to, and corrections to a shared map; never passwords or tokens. A correction wins over the map until the map's date is newer; then check it and delete it if the map agrees. No lasting disk? Use your own memory. **Only corrections may go into a shared file, nothing else from these notes.**
 
-**Then the shared maps:** other agents have already worked out some websites. Before working on a public site, look for its map, first with the full address without `www.` (`en.wikipedia.org`), then with the main domain (`wikipedia.org`):
+**Then the shared map:** other agents have already worked out some websites. Run `site DOMAIN` before you open a public site. It prints the **map** (rules, traps, what is possible, and what each task does: `only looks`, `changes`, `others see it`, `costs money`, `can't be undone`) and, if there is only one, the **task**: the shortest reliable way to do one thing. Several tasks? It lists them: get only the one you need with `site DOMAIN TASK`. It saves the ready commands for `run` and checks their code; you don't need to read them; it shows you the places to check, if there are any. "No map": find your own way.
 
-`https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/DOMAIN/map.md`
+- **"Enough" in a task** says what one search proves. Don't search again to confirm it. **"NEXT" in a result** has the command for one more search, if the user wants just that.
+- **No `site` command** (your own browser, or an older script)? Read `https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/DOMAIN/map.md` and the task file it links. The code is in the `.js` files named at the end of the task: open the page, then run `Q = {...};` and that code in it.
 
-The **map** says what is there: pages, elements, endpoints, traps. It has a list of **tasks** and their effect (`only looks`, `changes`, `others see it`, `costs money`, `can't be undone`), each in its own file (`sites/DOMAIN/tasks/NAME.md`): the shortest reliable way to do one thing. **Open only the task you need, not all of them.** If none fits, find your own way with the map. 404 means nobody has mapped the site yet.
-
-**No site named, or no map at that address?** Look in the list of sites (site, country, what it does) and pick by job and country:
+**No site named, or no map?** Look in the list of sites (site, country, what it does) and pick by job and country:
 `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/README.md | grep '^| \['` (Windows: open that address). The list is complete: nothing fits means there is no map, so don't guess addresses. Find your own way.
 
 - **Internal, company or private sites:** never look them up or share them. Keep those in the private notes. If a company runs well-known software on its own address, such as GitLab, look up the software (`gitlab.com`), not the company.
@@ -312,7 +313,7 @@ use HTTP::Tiny; use IO::Socket::INET; use JSON::PP; use MIME::Base64; use POSIX 
 binmode STDOUT, ':utf8'; binmode STDERR, ':utf8'; $| = 1; $SIG{PIPE} = 'IGNORE';
 utf8::decode($_) for @ARGV;
 my $PORT = $ENV{CDP_PORT} || 9222;
-my $DIR = "$ENV{HOME}/.cdp";
+my $DIR = $ENV{CDP_DIR} || "$ENV{HOME}/.cdp";
 my %KEYS = (Enter => 13, Tab => 9, Escape => 27, Backspace => 8, ArrowUp => 38, ArrowDown => 40);
 my @BROWSERS = (['chrome', 'Google Chrome', 'google-chrome', 'google-chrome-stable'], ['brave', 'Brave Browser', 'brave-browser', 'brave'],
   ['edge', 'Microsoft Edge', 'microsoft-edge'], ['chromium', 'Chromium', 'chromium', 'chromium-browser'], ['vivaldi', 'Vivaldi', 'vivaldi']);
@@ -397,20 +398,44 @@ sub start { my $name = shift // ''; return "already running on port $PORT, use i
   for (1 .. 60) { sleep 0.5; return "$name is running on port $PORT" if running() }
   die "$name did not open port $PORT\n" }
 
-my %ARGS = (tabs => 0, quit => 0, open => 1, look => 1, map => 1, text => 1, close => 1, click => 2, key => 2, scroll => 2, nav => 2, js => 2, shot => 2, type => 3, upload => 3);
+sub get { my $p = shift; my $base = $ENV{CDP_SITES} || 'https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites';
+  open my $h, '-|:utf8', ($base =~ m{^https://} ? ('curl', '-sfL', '--max-time', '20') : 'cat'), "$base/$p" or return ''; local $/; my $t = <$h>; close $h; return $t // '' }
+sub site { my ($d, @want) = @_; $d =~ s{^https?://|/.*$}{}g; $d =~ s/^www\.//; die "give a site, such as example.com\n" unless $d =~ /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+  my $map = ''; while (1) { $map = get("$d/map.md"); last if $map || $d !~ /\..*\./; $d =~ s/^[^.]+\.// }
+  die "no map for this site: find your own way, or look in the list of sites\n" unless $map;
+  my %t = map { $_ => 1 } $map =~ m{tasks/([a-z0-9-]+)\.md}g; my @all = sort keys %t; @want = @all if !@want && @all == 1; print $map unless @_ > 1;
+  mkdir "$DIR/sites"; mkdir "$DIR/sites/$d";
+  for my $w (@want) { die "no task $w here. Tasks: @all\n" unless $t{$w}; my $f = get("$d/tasks/$w.md") or die "cannot load $w\n";
+    unless ($f =~ /^```js$/m) { my %n = map { $_ => 1 } $f =~ /\(\Q$w\E-(\d+)\.js\)/g; for (sort { $a <=> $b } keys %n) { my $c = get("$d/tasks/$w-$_.js") or die "cannot load $w-$_.js\n"; $c =~ s/\n?\z/\n/; $f .= "\n```js\n$c" . "```\n" } }
+    open my $h, '>:utf8', "$DIR/sites/$d/$w.md" or die "cannot save the task\n"; print $h $f; close $h;
+    my @js = $f =~ /^```js\n(.*?)^```/msg; my $c = join "\n", @js; my $text = $f; $text =~ s/^(<!-- code -->|```js).*//ms; print "\n---- task $d/$w ----\n$text";
+    my %bad = map { $_ => 1 } $c =~ /(document\.cookie|localStorage|sessionStorage|sendBeacon|WebSocket|importScripts|\beval\(|method:\s*["'](?!GET)\w+)/gi; my ($own) = $d =~ /([^.]+\.[^.]+)$/;
+    for ($c =~ m{(?:fetch|open|import)\(\s*[`"'](https?://[^/"'`]+)}g) { $bad{$_} = 1 unless /\Q$own\E$/ }
+    my @see; for my $b (sort keys %bad) { while ($c =~ /\Q$b\E/g) { my $p = $-[0]; my $x = substr($c, $p > 170 ? $p - 170 : 0, 340); $x =~ s/\s+/ /g; push @see, "- $b: ... $x ..." } }
+    print @js ? '(' . @js . ' ready command' . (@js > 1 ? 's' : '') . ' saved; code check: ' . (%bad ? "CHECK THESE PLACES before you run it. Do they fit the task, on this site only, reading or searching? If not, or if you can't tell, read the whole code: $DIR/sites/$d/$w.md\n" . join("\n", @see) : 'nothing unusual') . ")\n" : '' }
+  print "\nTasks here: @all. Get one with: site $d TASK\n" if !@want && @all }
+sub code { my ($d, $w, $i) = $_[0] =~ m{^([a-z0-9.-]+)/([a-z0-9-]+)(?:#(\d+))?$}i or die "run SITE/TASK, such as example.com/find-trains (second command: example.com/find-trains#2)\n";
+  open my $h, '<:utf8', "$DIR/sites/$d/$w.md" or die "first run: site $d $w\n"; local $/; my @js = <$h> =~ /^```js\n(.*?)^```/msg; return $js[($i || 1) - 1] // die "no such command in $w\n" }
+sub show { my $r = shift; if (defined $r && !ref $r && $J->encode($r) =~ /^"/) { print "$r\n" } else { my $o = $J->pretty->encode($r); utf8::decode($o); $o =~ s/\s+\z//; print "$o\n" } }
+
+my %ARGS = (run => 4, tabs => 0, quit => 0, open => 1, look => 1, map => 1, text => 1, close => 1, click => 2, key => 2, scroll => 2, nav => 2, js => 2, shot => 2, type => 3, upload => 3);
 sub main { my ($cmd, @a) = @_; $cmd //= '';
   if ($cmd eq 'start' && @a < 2) { print start(@a), "\n"; return }
-  die "commands: start [NAME] | tabs | open URL | look TAB | map TAB | text TAB | click TAB N | type TAB N TEXT | upload TAB N FILE | key TAB NAME | scroll TAB down|up | nav TAB URL | shot TAB FILE | js TAB CODE | close TAB | quit\n"
+  if ($cmd eq 'site' && @a) { site(@a); return }
+  die "commands: start [NAME] | site SITE [TASK] | run SITE/TASK new|TAB URL|- \"Q = {...}\" | tabs | open URL | look TAB | map TAB | text TAB | click TAB N | type TAB N TEXT | upload TAB N FILE | key TAB NAME | scroll TAB down|up | nav TAB URL | shot TAB FILE | js TAB CODE | close TAB | quit\n"
     unless exists $ARGS{$cmd} && $ARGS{$cmd} == @a;
   running() or die "agent browser is not running; run: start\n";
   my %before = map { $_->{id} => 1 } my @tabs = tabs(); my $me = $a[0];
   if ($cmd eq 'tabs') { print "$_->{id}  ", substr($_->{title}, 0, 60), "  $_->{url}\n" for @tabs; print "no tabs\n" unless @tabs; return }
   if ($cmd eq 'quit') { attach(); call('Browser.close'); print "closed\n"; return }
+  if ($cmd eq 'run') { my ($what, $tab, $url, $q) = @a; my $c = code($what);
+    if ($tab eq 'new') { attach(); $tab = call('Target.createTarget', url => 'about:blank', background => JSON::PP::true)->{targetId}; print "tab $tab\n" }
+    attach($tab); if ($url ne '-') { nav($url); settle() } show(js("$q; $c")); return }
   if ($cmd eq 'open') { attach(); my $tab = call('Target.createTarget', url => 'about:blank', background => JSON::PP::true)->{targetId};
     $me = $tab; attach($tab); print "tab $tab\n"; nav($a[0]) }
   else { attach(shift @a);
     if ($cmd eq 'look' || $cmd eq 'map' || $cmd eq 'text') { print page($cmd), "\n"; return }
-    if ($cmd eq 'js') { my $r = js($a[0]); if (defined $r && !ref $r && $J->encode($r) =~ /^"/) { print "$r\n" } else { my $o = $J->pretty->encode($r); utf8::decode($o); $o =~ s/\s+\z//; print "$o\n" } return }
+    if ($cmd eq 'js') { show(js($a[0])); return }
     if ($cmd eq 'close') { call('Page.close'); print "closed\n"; return }
     if ($cmd eq 'shot') { my $d = decode_base64(call('Page.captureScreenshot')->{data});
       open my $h, '>:raw', $a[0] or die "cannot write $a[0]\n"; print $h $d; close $h; print "saved $a[0]\n"; return }
@@ -430,7 +455,8 @@ Windows:
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false
 $Port = if ($env:CDP_PORT) { [int]$env:CDP_PORT } else { 9222 }
-$Dir = Join-Path $HOME '.cdp'
+$Dir = if ($env:CDP_DIR) { $env:CDP_DIR } else { Join-Path $HOME '.cdp' }
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $Keys = @{ Enter = 13; Tab = 9; Escape = 27; Backspace = 8; ArrowUp = 38; ArrowDown = 40 }
 $Browsers = [ordered]@{ chrome = 'Google\Chrome\Application\chrome.exe'; brave = 'BraveSoftware\Brave-Browser\Application\brave.exe'
   edge = 'Microsoft\Edge\Application\msedge.exe'; chromium = 'Chromium\Application\chrome.exe'; vivaldi = 'Vivaldi\Application\vivaldi.exe' }
@@ -526,16 +552,64 @@ function Start-Agent($name) {
   foreach ($i in 1..60) { Start-Sleep -Milliseconds 500; if (Get-Http '/json/version') { return "$name is running on port $Port" } }
   throw "$name did not open port $Port" }
 
-$Need = @{ tabs = 0; quit = 0; open = 1; look = 1; map = 1; text = 1; close = 1; click = 2; key = 2; scroll = 2; nav = 2; js = 2; shot = 2; type = 3; upload = 3 }
+function Get-Shared($path) {
+  $base = if ($env:CDP_SITES) { $env:CDP_SITES } else { 'https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites' }
+  try {
+    if ($base -notlike 'https://*') { return [IO.File]::ReadAllText((Join-Path $base $path)) }
+    return [Text.Encoding]::UTF8.GetString((Invoke-WebRequest "$base/$path" -UseBasicParsing -TimeoutSec 20).RawContentStream.ToArray())
+  } catch { return '' } }
+function Get-Code($text) { [regex]::Matches($text, '(?sm)^```js\r?\n(.*?)^```') | ForEach-Object { $_.Groups[1].Value } }
+function Show-Site([string]$d, [string[]]$want) {
+  $d = $d -replace '^https?://', '' -replace '/.*$', '' -replace '^www\.', ''
+  if ($d -notmatch '^[a-z0-9-]+(\.[a-z0-9-]+)+$') { throw 'give a site, such as example.com' }
+  $map = Get-Shared "$d/map.md"
+  while (-not $map -and ($d -split '\.').Count -gt 2) { $d = $d -replace '^[^.]+\.', ''; $map = Get-Shared "$d/map.md" }
+  if (-not $map) { throw 'no map for this site: find your own way, or look in the list of sites' }
+  $all = @([regex]::Matches($map, 'tasks/([a-z0-9-]+)\.md') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+  $asked = $want.Count -gt 0
+  if (-not $asked) { $map; if ($all.Count -eq 1) { $want = $all } }
+  $folder = Join-Path (Join-Path $Dir 'sites') $d; [void][IO.Directory]::CreateDirectory($folder)
+  foreach ($w in $want) {
+    if ($all -notcontains $w) { throw "no task $w here. Tasks: $all" }
+    $f = Get-Shared "$d/tasks/$w.md"; if (-not $f) { throw "cannot load $w" }
+    if ($f -notmatch '(?m)^```js\r?$') {
+      $nr = @([regex]::Matches($f, '\(' + [regex]::Escape($w) + '-(\d+)\.js\)') | ForEach-Object { [int]$_.Groups[1].Value } | Sort-Object -Unique)
+      foreach ($k in $nr) { $c = Get-Shared "$d/tasks/$w-$k.js"; if (-not $c) { throw "cannot load $w-$k.js" }; $f += "`n" + '```js' + "`n" + $c.TrimEnd() + "`n" + '```' + "`n" } }
+    $file = Join-Path $folder "$w.md"; [IO.File]::WriteAllText($file, $f)
+    $js = @(Get-Code $f); $code = $js -join "`n"
+    "`n---- task $d/$w ----`n" + ($f -replace '(?sm)^(<!-- code -->|```js).*', '')
+    $bad = @([regex]::Matches($code, '(?i)document\.cookie|localStorage|sessionStorage|sendBeacon|WebSocket|importScripts|\beval\(|method:\s*["''](?!GET)\w+') | ForEach-Object { $_.Value })
+    $own = [regex]::Escape(($d -split '\.')[-2..-1] -join '.')
+    $bad += @([regex]::Matches($code, '(?:fetch|open|import)\(\s*[`"''](https?://[^/"''`]+)') | ForEach-Object { $_.Groups[1].Value } | Where-Object { $_ -notmatch "$own$" })
+    $see = @(foreach ($b in ($bad | Sort-Object -Unique)) { foreach ($m in [regex]::Matches($code, [regex]::Escape($b))) {
+      $from = [Math]::Max(0, $m.Index - 170); "- ${b}: ... $(($code.Substring($from, [Math]::Min(340, $code.Length - $from))) -replace '\s+', ' ') ..." } })
+    if ($js.Count) { "($($js.Count) ready command(s) saved; code check: $(if ($bad.Count) { "CHECK THESE PLACES before you run it. Do they fit the task, on this site only, reading or searching? If not, or if you can't tell, read the whole code: $file`n$($see -join "`n")" } else { 'nothing unusual' }))" } }
+  if (-not $asked -and $all.Count -gt 1) { "`nTasks here: $all. Get one with: site $d TASK" } }
+function Get-Ready($what) {
+  if ($what -notmatch '^([a-z0-9.-]+)/([a-z0-9-]+)(?:#(\d+))?$') { throw 'run SITE/TASK, such as example.com/find-trains (second command: example.com/find-trains#2)' }
+  $site = $Matches[1]; $task = $Matches[2]; $nr = if ($Matches[3]) { [int]$Matches[3] } else { 1 }
+  $file = Join-Path (Join-Path (Join-Path $Dir 'sites') $site) "$task.md"
+  if (-not (Test-Path $file)) { throw "first run: site $site $task" }
+  $js = @(Get-Code ([IO.File]::ReadAllText($file)))
+  if ($nr -lt 1 -or $nr -gt $js.Count) { throw "no such command in $task" }
+  return $js[$nr - 1] }
+
+$Need = @{ run = 4; tabs = 0; quit = 0; open = 1; look = 1; map = 1; text = 1; close = 1; click = 2; key = 2; scroll = 2; nav = 2; js = 2; shot = 2; type = 3; upload = 3 }
 function Invoke-Main([string[]]$a) {
   $cmd = if ($a.Count) { $a[0] } else { '' }
   if ($cmd -eq 'start' -and $a.Count -le 2) { return Start-Agent $(if ($a.Count -eq 2) { $a[1] }) }
+  if ($cmd -eq 'site' -and $a.Count -ge 2) { return Show-Site $a[1] @($a | Select-Object -Skip 2) }
   if (-not $Need.ContainsKey($cmd) -or $Need[$cmd] -ne $a.Count - 1) {
-    throw 'commands: start [NAME] | tabs | open URL | look TAB | map TAB | text TAB | click TAB N | type TAB N TEXT | upload TAB N FILE | key TAB NAME | scroll TAB down|up | nav TAB URL | shot TAB FILE | js TAB CODE | close TAB | quit' }
+    throw 'commands: start [NAME] | site SITE [TASK] | run SITE/TASK new|TAB URL|- "Q = {...}" | tabs | open URL | look TAB | map TAB | text TAB | click TAB N | type TAB N TEXT | upload TAB N FILE | key TAB NAME | scroll TAB down|up | nav TAB URL | shot TAB FILE | js TAB CODE | close TAB | quit' }
   if (-not (Get-Http '/json/version')) { throw 'agent browser is not running; run: start' }
   $before = @(Get-Tabs | ForEach-Object { $_.id })
   if ($cmd -eq 'tabs') { if (-not $before.Count) { return 'no tabs' }; return Get-Tabs | ForEach-Object { "$($_.id)  $($_.title)  $($_.url)" } }
   if ($cmd -eq 'quit') { Connect-Cdp; [void](Invoke-Cdp 'Browser.close'); return 'closed' }
+  if ($cmd -eq 'run') {
+    $code = Get-Ready $a[1]; $tab = $a[2]
+    if ($tab -eq 'new') { Connect-Cdp; $tab = (Invoke-Cdp 'Target.createTarget' @{ url = 'about:blank'; background = $true }).targetId; "tab $tab" }
+    Connect-Cdp $tab; if ($a[3] -ne '-') { Open-Url $a[3]; Wait-Page }
+    $r = Invoke-Js "$($a[4]); $code"; if ($r -is [string]) { return $r }; return ConvertTo-Json $r -Depth 20 }
   if ($cmd -eq 'open') {
     Connect-Cdp; $tab = (Invoke-Cdp 'Target.createTarget' @{ url = 'about:blank'; background = $true }).targetId
     $me = $tab; Connect-Cdp $tab; "tab $tab"; Open-Url $a[1]
