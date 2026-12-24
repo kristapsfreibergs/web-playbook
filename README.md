@@ -85,24 +85,17 @@ The agent is told to ask you before it changes, sends, buys, books, deletes or p
 
 Each website is a folder: one map, and one small file per task. The agent opens the map and only the task it needs, so it stays fast.
 
-| Site | Where | What your agent can do |
-|---|---|---|
-| [github.com](sites/github.com/map.md) | anywhere | find a release's date and files, see who last changed a file, create a repo, upload files, publish a release, rename a repo, make a repo public |
-| [gitlab.com](sites/gitlab.com/map.md) | anywhere | list someone's merged work in a period and count the changed lines |
-| [sentry.io](sites/sentry.io/map.md) | anywhere | see what is broken right now, find one person's errors, find when it started, explain an error |
-| [clarity.microsoft.com](sites/clarity.microsoft.com/map.md) | anywhere | save a segment, create a funnel from pages, see where people click in vain, add something to the watchlist |
-| [amplitude.com](sites/amplitude.com/map.md) | anywhere | get a number, see what one user did, find what uses up the event limit |
-| [airbnb.com](sites/airbnb.com/map.md) (**its terms forbid automated tools:** your agent asks you first) | anywhere | find a place to stay, or check one listing |
-| [discovercars.com](sites/discovercars.com/map.md) | anywhere | find a rental car, with deposits, card rules and border fees |
-| [airbaltic.com](sites/airbaltic.com/map.md) | Latvia, Lithuania, Estonia, Europe | find flights and fares, with bags, changes and refunds |
-| [kiwi.com](sites/kiwi.com/map.md) | anywhere | find flights across airlines, with bags in the price |
-| [ss.lv](sites/ss.lv/map.md), ss.com | Latvia | find ads: cars, flats, houses, jobs and more |
-| [vr.fi](sites/vr.fi/map.md) | Finland | find trains and prices |
-| [tpilet.ee](sites/tpilet.ee/map.md) | Estonia, to Latvia, Lithuania and nearby | find buses and prices |
-| [ltglink.lt](sites/ltglink.lt/map.md) | Lithuania | find trains and prices |
-| [idos.cz](sites/idos.cz/map.md) | Czechia | find trains, buses and city transport, with prices and delays |
-| [rejseplanen.dk](sites/rejseplanen.dk/map.md), rejseplan.dk | Denmark | plan a trip by train, bus, metro or ferry (no prices) |
-| [wikipedia.org](sites/wikipedia.org/map.md) | anywhere | read about a topic, get the key facts, read one section, same article in another language |
+**By country:** 🇨🇿 **Czechia:** [idos.cz](sites/idos.cz/map.md) · 🇩🇰 **Denmark:** [rejseplanen.dk](sites/rejseplanen.dk/map.md) · 🇪🇪 **Estonia:** [tpilet.ee](sites/tpilet.ee/map.md) · 🇫🇮 **Finland:** [vr.fi](sites/vr.fi/map.md) · 🇮🇪 **Ireland:** [daft.ie](sites/daft.ie/map.md) ⚠️ · 🇱🇻 **Latvia:** [ss.lv](sites/ss.lv/map.md), [airbaltic.com](sites/airbaltic.com/map.md) ⚠️ · 🇱🇹 **Lithuania:** [ltglink.lt](sites/ltglink.lt/map.md) · 🇵🇹 **Portugal:** [ipma.pt](sites/ipma.pt/map.md)
+
+**Any country:** [airbnb.com](sites/airbnb.com/map.md) ⚠️, [amplitude.com](sites/amplitude.com/map.md) ⚠️, [clarity.microsoft.com](sites/clarity.microsoft.com/map.md), [discovercars.com](sites/discovercars.com/map.md), [github.com](sites/github.com/map.md), [gitlab.com](sites/gitlab.com/map.md), [kiwi.com](sites/kiwi.com/map.md), [sentry.io](sites/sentry.io/map.md), [wikipedia.org](sites/wikipedia.org/map.md)
+
+**[See what your agent can do on each site](sites/README.md)**
+
+⚠️ The site's terms forbid automated tools: your agent tells you and asks first.
+
+<!-- For agents with an older browser.md:
+| [The list of sites has moved: read sites/README.md in this repository](sites/README.md) |
+-->
 
 ## Your company's own sites
 
