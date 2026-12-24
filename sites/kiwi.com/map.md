@@ -2,7 +2,7 @@
 
 Checked 2026-12-24 · Chrome, signed out · login: only for bookings and price alerts
 Status: the search command was corrected after its test with agents and tried on two more searches; check that the prices look complete.
-Rules: robots.txt lets AI agents in; the [terms](https://www.kiwi.com/en/pages/content/legal/) say nothing about them, as far as we saw. One search at a time, no bulk collecting.
+Rules: robots.txt lets the AI agents it names in, but closes the search pages to all others. The [terms](https://www.kiwi.com/en/pages/content/terms/) don't mention automated tools; they forbid commercial use and anything that disturbs the site (2.6). One search at a time, no bulk collecting.
 
 Finds flights, also by combining airlines that don't work together. **Never book or pay:** the user does that.
 
