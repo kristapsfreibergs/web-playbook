@@ -99,13 +99,21 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 | [ss.lv](sites/ss.lv/map.md) | [find ads](sites/ss.lv/tasks/find-ads.md): cars, flats, houses, jobs and more in Latvia |
 | [wikipedia.org](sites/wikipedia.org/map.md) | [read about a topic](sites/wikipedia.org/tasks/read-topic.md), [get the key facts](sites/wikipedia.org/tasks/get-key-facts.md), [read one section](sites/wikipedia.org/tasks/read-one-section.md), [same article in another language](sites/wikipedia.org/tasks/switch-language.md) |
 
+## Your company's own sites
+
+**Use it there too.** Internal tools are often where it helps most, because no agent knows them beforehand. Ask your agent: "Map this site and keep the map private."
+
+- **The map stays on your computer,** in the folder `.web-playbook` in your home folder. Never publish it here.
+- **To share it with colleagues,** use a private place that your company controls.
+- **Follow your company's rules** on using AI agents, and never put passwords, tokens or personal data in a map.
+
 ## Add a site
 
 After your agent has worked out a new website, it can offer to share it. It shows you the text first, and you need a GitHub account. Every addition is reviewed, because agents act on these files.
 
 - **General use only:** how the site works for anyone, never what is in someone's account.
 - **Never** any passwords, cookies, tokens, keys, or private details of people or companies.
-- **No** internal or company sites.
+- **No** internal or company sites here. Use the playbook on them all the same: see [Your company's own sites](#your-companys-own-sites).
 - **No** sites whose rules forbid automated or AI use, unless the owner makes an exception. Your agent must then show you what the terms say and get your approval before it opens the site.
 
 ## Licence
