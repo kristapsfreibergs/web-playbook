@@ -1,7 +1,7 @@
 # airbaltic.com
 
 Checked 2026-12-24 · Chrome, signed out · login: only for bookings and airBaltic Club
-Rules: AI agents are allowed ([guide for them](https://www.airbaltic.com/llms.txt)). The flight search is protected by reCAPTCHA: if one appears, stop and tell the user.
+**Terms: ask the user first.** airBaltic's [terms](https://www.airbaltic.com/en/rules-and-regulations/terms-of-use) ("Permitted use", 6) say: "You may not use any automated system or software, whether operated by a third party or otherwise, to extract any data from airBaltic website". Its [guide for AI agents](https://www.airbaltic.com/llms.txt) welcomes agents but tells them to respect the terms, so the site contradicts itself. Before opening the site, tell the user this and that airBaltic could block them. Go on only if they clearly say yes. The flight search is protected by reCAPTCHA: if one appears, stop and tell the user.
 
 **Never book, pay or type passenger details:** the user does that.
 
@@ -36,3 +36,7 @@ Rules: AI agents are allowed ([guide for them](https://www.airbaltic.com/llms.tx
 - **Checking in at the airport costs 30 to 40 €** (the site gives both) per person and direction. Online check-in is free.
 - **A return ticket can make each flight cheaper** than two one-way tickets. Look at both if only the price matters.
 - **The price calendar often stays empty.** For cheaper days, open the dates before and after, one at a time.
+
+## Not mapped yet
+
+The steps after the fare choice: seats, extra bags, exact extra fees. Check-in and changing a booking were not tried.
