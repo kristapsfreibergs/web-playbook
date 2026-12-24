@@ -56,7 +56,7 @@ Think of it as a city guide:
 2. **Map:** the streets. Which pages a website has and where they lead.
 3. **Tasks:** the best routes. The shortest reliable way to get one thing done.
 
-The agent always asks you before it buys, sends, deletes or publishes anything.
+The agent is told to ask you before it changes, sends, buys, books, deletes or publishes anything. Your own notes, such as your projects and preferences, stay on your computer and are never shared.
 
 ## Sites
 
