@@ -51,12 +51,12 @@ Issue and pull request pages in detail, Actions runs, organisations, Gists, sear
 
 ## Tasks
 
-Open only the one you need.
+Open only the one you need. No effect listed? That is not a promise that it is safe: judge by what the steps do.
 
-| Task | Steps | File |
+| Task | Effect | File |
 |---|---|---|
-| Create a repo | 2 | [tasks/create-repo.md](tasks/create-repo.md) |
-| Upload files | 3 | [tasks/upload-files.md](tasks/upload-files.md) |
-| Publish a release | 3 | [tasks/publish-release.md](tasks/publish-release.md) |
-| Rename a repo | 2 | [tasks/rename-repo.md](tasks/rename-repo.md) |
-| Make a repo public | 5 | [tasks/make-repo-public.md](tasks/make-repo-public.md) |
+| Create a repo | changes, others see it if public | [tasks/create-repo.md](tasks/create-repo.md) |
+| Upload files | changes, others see it if the repo is public | [tasks/upload-files.md](tasks/upload-files.md) |
+| Publish a release | changes, others see it if the repo is public | [tasks/publish-release.md](tasks/publish-release.md) |
+| Rename a repo | changes, others see it | [tasks/rename-repo.md](tasks/rename-repo.md) |
+| Make a repo public (everyone sees it; to invite one person, use `R/settings/access` instead) | others see it, can't be undone (copies may remain) | [tasks/make-repo-public.md](tasks/make-repo-public.md) |
