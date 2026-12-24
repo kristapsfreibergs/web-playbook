@@ -33,12 +33,6 @@ Your agent finishes sooner and uses less of your AI allowance (tokens), because 
 
 The more a website hides behind clicks, and the less agents know it, the more a map helps. On famous sites such as Wikipedia it helps little.
 
-**Smaller, cheaper AI models gain too.** In one test, Claude Haiku needed 52% fewer tokens and 13 steps instead of 58 to find a cardiologist on piearsta.lv, though it missed one of the three earliest times.
-
-**Maps get better, too.** In version 1.15 we rebuilt 30 of them. Compared with the maps before, they save another 26% of tokens and 37% of time.
-
-<sub>Small tests, December 2026, with the same AI model on both sides (Claude Opus, except for the Haiku test). The table: 2 to 6 jobs per website, each done once with and once without the map. STIB, piearsta.lv, yr.no and Wikipedia count every round of the last test, also lost ones; DiscoverCars counts the two jobs after its map was corrected. Steps are the commands an agent gives its browser, on average 8 to 109 without a map. The rebuilt maps: 66 pairs of old against new, 1 to 5 per website; 62 needed fewer tokens. Not every answer was better: some new maps missed something at first and were then corrected, and not every correction was tested again. Each task file says how many jobs its present version has passed.</sub>
-
 ## What it is for
 
 **One agent doing one job for you,** as you would do it yourself: "book me a flat in Riga for the weekend". It opens the site, looks at a few pages, shows you what it found, and asks before it books or pays.
