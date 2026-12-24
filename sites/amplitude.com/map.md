@@ -1,7 +1,7 @@
 # amplitude.com
 
 From working notes, last used 2026-08-18 · Chrome · login: needed for everything
-Rules: robots.txt keeps crawlers out of the app (`app.amplitude.com`); the terms don't mention automation. Use it only for work in the user's own organisation.
+**Terms: ask the user first.** Amplitude's [Acceptable Use Policy](https://amplitude.com/aup) prohibits "using automated means, such as bots, to gain access to or use the Services". It stands under "Harmful Code or Bots", so it is unclear whether it covers an assistant, and the company's own contract may differ. Before opening the site, tell the user this and that access could be suspended. Go on only if they clearly say yes. robots.txt keeps crawlers out of the app (`app.amplitude.com`). Use it only for work in the user's own organisation.
 
 Shows what people do in an app: events, users, charts.
 
