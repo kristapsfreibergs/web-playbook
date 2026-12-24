@@ -12,31 +12,29 @@ Buses in Malta and Gozo.
 |---|---|---|
 | Plan a trip from A to B | only looks | [tasks/plan-trip.md](tasks/plan-trip.md) |
 | Timetable of one route, first and last bus | only looks | [tasks/route-timetable.md](tasks/route-timetable.md) |
-| Detours and changes | only looks | `/latest-service-updates/`, command in both tasks |
+| Detours and changes | only looks | command in both tasks |
 | Fares and travel cards | only looks | below |
 | Register, top up or replace a card | **changes** the account, **costs money** | the user |
 
-## Fares
+## Fares and rules (from the site)
 
-Per person, cash or bank card on the bus, from `/fares-and-tickets/`:
-
-- **Day routes:** €2.00 in winter (18 October 2026 to 12 June 2027), €2.50 in summer. Valid 2 hours with changes, so there and back is usually two tickets
-- **Night (N) and special routes:** €3.00
-- **TD buses** (the planner's "Airport Direct 3" is TD3): €3.00, TD1 €3.50. Does a €2 ticket count towards it? The site doesn't say: add both
-- **Free** on day and night routes with a personal tallinja card, not on TD buses
-- Travel cards: same page
+- **Per person, cash or bank card on the bus:** day €2.00 (to 12 June 2027), summer €2.50; night (N), special and TD €3.00, TD1 €3.50. Under 4 free; no child fare named
+- **A ticket lasts 2 hours** with changes. On TD? Not said: add both
+- **Personal tallinja card** (€25, by post): free, TD €1.50
+- **Travel cards:** 12 journeys €19, shareable (TD, night = 2); Explore Flex, all buses, 4 days €21, 7 days €27; child 4-10, 7 days €7, no TD. Sold at the airport
+- **Luggage:** the driver can refuse big pieces; TD buses take suitcases. Only folding bikes. **Pets** in a carrier. One **wheelchair** per bus
+- No ticket: €50 fine
 
 ## Traps
 
 - **The search form shows the previous search.** Trust the address.
-- **Without coordinates** the planner says "No journeys".
-- **Route pages:** each direction has its own day menu. Switch direction and it jumps back to Monday.
+- **Without coordinates:** "No journeys". **A time that has passed:** trips from now.
+- **Route pages:** switching direction jumps back to Monday.
 - **Stop names exist twice,** one per direction. Give the number.
-- **Public holidays,** such as 1 January, have their own hours: `/about-us/news/`.
-- **A time that has passed** shows trips from now.
-- **The planner knows only about the next 10 days.** Later: try the same weekday next week.
-- **No trips between Malta and Gozo.** Plan two: to Ċirkewwa, and from Mġarr. The ferry is extra.
-- **At a change** the first bus can stop next to the named stop (Bombi 2A, not 4).
+- **Public holidays** have their own hours: `/about-us/news/`.
+- **The planner knows about 10 days.** Later: same weekday next week.
+- **No trips between Malta and Gozo.** Plan two: to Ċirkewwa (or the fast ferry, `gozohighspeed.com`), and from Mġarr.
+- **At a change** the bus can stop next to the named one (Bombi 2A, not 4).
 - Long walk between Valletta and Sliema can be a ferry.
 
 ## Not mapped yet
