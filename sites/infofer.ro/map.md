@@ -16,14 +16,14 @@ The timetable for all passenger trains in Romania, all companies together, at `m
 ## Traps
 
 - **Some trains are partly a bus,** during track work. The command prints "BUS INSTEAD OF TRAIN".
-- **Prices are not in the list.** They show per trip after "Calculate", for one person, one way.
-- **More companies in one trip means more tickets.** The command adds them up and says how many. If a train is missed, one company's ticket may not count on another's.
+- **Prices are for one person, one way,** and only show after "Calculate" (the command presses it). They were the same for every train of one company, kind (`IR`, `R-E`) and route. `R` and `R-E` cost about half of `IR`. Interregional gave students no discount, CFR did.
+- **More companies in one trip means more tickets.** The command adds them up and says how many. If a train is missed, one company's ticket may not count on another's. Two trains of one company in a row: one ticket.
 - **"No station with this name"** also comes for places without trains, and for places abroad. It doesn't mean "no trains that day".
-- **The normal search hides trips with changes.** The extended one shows more, but still drops a trip when a later one arrives no later, even if it's cheaper.
+- **The normal search hides trips with changes.** The extended one shows more, but still drops a trip when a later one arrives no later, even if it's cheaper: see `NEXT` in the result.
 - **After midnight** is marked "(+1 day)".
-- Bucharest has several stations. Most long trains use `Bucuresti-Nord`.
-- "NOW" is live and only for today; times with * are the site's estimates.
+- **Bucharest has several stations,** and a search covers only the one you name. Long trains use `Bucuresti-Nord`; a slow regional one may run only to `Bucuresti-Obor` (seen from Constanta).
+- "NOW" is live and only for today; times with * are the site's estimates. We found no usual delays on the site. Today's run of one train, with delay and platform per stop: `/en-GB/Train/1634` (its number). That is one day, no average.
 
 ## Not mapped yet
 
-One train's stops with times (`/en-GB/Trains`), station boards (`/en-GB/Stations`), trains abroad, the companies' ticket shops.
+Station boards (`/en-GB/Stations`), trains abroad, the companies' ticket shops.
