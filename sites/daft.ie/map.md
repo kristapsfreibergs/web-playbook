@@ -16,16 +16,18 @@ Homes in Ireland: rent, buy, share.
 
 ## Traps
 
+- **One place goes into the path,** `/sharing/dublin-8-dublin`. As a single `location=` the site ignores it and shows all of Ireland. The command corrects this.
 - **Next page is `&page=2`.** `&from=20` silently shows page 1 again.
-- **Paid placements come first,** whatever the sorting. The command marks them.
-- **One result can be a whole building** with several home types and prices. The command lists each type.
-- **Some rents are per week.** The command adds the monthly amount.
-- **The date in the list is when the ad was renewed,** not when the home came up for sale or rent. That can be months earlier: read the ad.
-- **`/houses` leaves out homes filed as bungalows, and `/bungalows` leaves out bungalows filed as houses.** Search both, the second with `terms=bungalow`.
-- **The same home can appear twice.** Count addresses, not ads.
+- **Rents per week and per month are mixed.** The site compares only the number, so €250 a week passes a limit of €1,000 a month. The command counts per month.
+- **A building shows its cheapest home:** "From €1,500, 1 & 2 bed" can mean €2,000 for 2 bedrooms. Only its own page tells.
+- **€0 means no price.** Such ads come first when sorted by price.
+- **Boxes such as parking or pets** are often not ticked: these filters hide homes that have it.
+- **The type is often wrong.** `/houses` leaves out homes filed as bungalows, and `/bungalows` bungalows filed as houses. Search both, the second with `terms=bungalow`. A "2 bed apartment" can be one room in a shared house.
+- **The date in the list is when the ad was renewed.** First listed, months earlier, stands in the ad.
+- **The same home can appear twice,** and places just outside the area too: check the address.
+- **Paid placements** can come first, whatever the sorting.
 - **Cookie window in the way?** No "reject" on its first page: "Cookie Settings", then "Disagree to all our data processing and close". The commands work with it open.
 - **BER** is the energy rating, A1 best to G worst. Only a letter, such as "C"? The exact grade is missing.
-- The area includes places just outside it: check the address.
 
 ## Not mapped yet
 
