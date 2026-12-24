@@ -85,19 +85,24 @@ The agent is told to ask you before it changes, sends, buys, books, deletes or p
 
 Each website is a folder: one map, and one small file per task. The agent opens the map and only the task it needs, so it stays fast.
 
-| Site | Tasks |
-|---|---|
-| [github.com](sites/github.com/map.md) | [find a release's date and files](sites/github.com/tasks/find-release-file.md), [see who last changed a file](sites/github.com/tasks/find-last-change.md), [create a repo](sites/github.com/tasks/create-repo.md), [upload files](sites/github.com/tasks/upload-files.md), [publish a release](sites/github.com/tasks/publish-release.md), [rename a repo](sites/github.com/tasks/rename-repo.md), [make a repo public](sites/github.com/tasks/make-repo-public.md) |
-| [gitlab.com](sites/gitlab.com/map.md) | [list someone's merged work in a period](sites/gitlab.com/tasks/list-merged-work.md) and count the changed lines |
-| [sentry.io](sites/sentry.io/map.md) | [what is broken right now?](sites/sentry.io/tasks/find-what-is-broken.md), [find one person's errors](sites/sentry.io/tasks/find-persons-errors.md), [when did it start?](sites/sentry.io/tasks/find-when-it-started.md), [what an error means](sites/sentry.io/tasks/explain-an-error.md) |
-| [clarity.microsoft.com](sites/clarity.microsoft.com/map.md) | [save a segment](sites/clarity.microsoft.com/tasks/save-segment.md), [create a funnel from pages](sites/clarity.microsoft.com/tasks/create-funnel.md), [see where people click in vain](sites/clarity.microsoft.com/tasks/find-dead-clicks.md), [add something to the watchlist](sites/clarity.microsoft.com/tasks/add-to-watchlist.md) |
-| [amplitude.com](sites/amplitude.com/map.md) | [get a number](sites/amplitude.com/tasks/get-number.md), [see what one user did](sites/amplitude.com/tasks/see-user-activity.md), [find what uses up the event limit](sites/amplitude.com/tasks/find-event-volume.md) |
-| [airbnb.com](sites/airbnb.com/map.md) (**its terms forbid automated tools:** your agent asks you first) | [find a place to stay, or check one listing](sites/airbnb.com/tasks/find-stay.md) |
-| [discovercars.com](sites/discovercars.com/map.md) | [find a rental car](sites/discovercars.com/tasks/find-car.md), with deposits, card rules and border fees |
-| [airbaltic.com](sites/airbaltic.com/map.md) | [find flights and fares](sites/airbaltic.com/tasks/find-flights.md), with bags, changes and refunds |
-| [kiwi.com](sites/kiwi.com/map.md) | [find flights](sites/kiwi.com/tasks/find-flights.md) across airlines, with bags in the price |
-| [ss.lv](sites/ss.lv/map.md) | [find ads](sites/ss.lv/tasks/find-ads.md): cars, flats, houses, jobs and more in Latvia |
-| [wikipedia.org](sites/wikipedia.org/map.md) | [read about a topic](sites/wikipedia.org/tasks/read-topic.md), [get the key facts](sites/wikipedia.org/tasks/get-key-facts.md), [read one section](sites/wikipedia.org/tasks/read-one-section.md), [same article in another language](sites/wikipedia.org/tasks/switch-language.md) |
+| Site | Where | What your agent can do |
+|---|---|---|
+| [github.com](sites/github.com/map.md) | anywhere | find a release's date and files, see who last changed a file, create a repo, upload files, publish a release, rename a repo, make a repo public |
+| [gitlab.com](sites/gitlab.com/map.md) | anywhere | list someone's merged work in a period and count the changed lines |
+| [sentry.io](sites/sentry.io/map.md) | anywhere | see what is broken right now, find one person's errors, find when it started, explain an error |
+| [clarity.microsoft.com](sites/clarity.microsoft.com/map.md) | anywhere | save a segment, create a funnel from pages, see where people click in vain, add something to the watchlist |
+| [amplitude.com](sites/amplitude.com/map.md) | anywhere | get a number, see what one user did, find what uses up the event limit |
+| [airbnb.com](sites/airbnb.com/map.md) (**its terms forbid automated tools:** your agent asks you first) | anywhere | find a place to stay, or check one listing |
+| [discovercars.com](sites/discovercars.com/map.md) | anywhere | find a rental car, with deposits, card rules and border fees |
+| [airbaltic.com](sites/airbaltic.com/map.md) | Latvia, Lithuania, Estonia, Europe | find flights and fares, with bags, changes and refunds |
+| [kiwi.com](sites/kiwi.com/map.md) | anywhere | find flights across airlines, with bags in the price |
+| [ss.lv](sites/ss.lv/map.md), ss.com | Latvia | find ads: cars, flats, houses, jobs and more |
+| [vr.fi](sites/vr.fi/map.md) | Finland | find trains and prices |
+| [tpilet.ee](sites/tpilet.ee/map.md) | Estonia, to Latvia, Lithuania and nearby | find buses and prices |
+| [ltglink.lt](sites/ltglink.lt/map.md) | Lithuania | find trains and prices |
+| [idos.cz](sites/idos.cz/map.md) | Czechia | find trains, buses and city transport, with prices and delays |
+| [rejseplanen.dk](sites/rejseplanen.dk/map.md), rejseplan.dk | Denmark | plan a trip by train, bus, metro or ferry (no prices) |
+| [wikipedia.org](sites/wikipedia.org/map.md) | anywhere | read about a topic, get the key facts, read one section, same article in another language |
 
 ## Your company's own sites
 
