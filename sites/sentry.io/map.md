@@ -1,7 +1,7 @@
 # sentry.io
 
 From working notes, last used 2026-08-18 · Chrome · login: needed for everything
-Rules: robots.txt keeps crawlers out of `/api/`; the terms don't mention automation, but limit request rates. Use it only for work in the user's own organisation.
+Rules: robots.txt keeps crawlers out of `/api/`. The [terms](https://sentry.io/terms/) don't mention automation, but forbid seeking access to non-public APIs, and regularly exceeding the rate limits can end access. Use it only for work in the user's own organisation.
 
 ## Pages
 
