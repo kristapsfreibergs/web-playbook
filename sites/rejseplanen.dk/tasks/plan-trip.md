@@ -1,24 +1,27 @@
 # Plan a trip
 
-rejseplanen.dk · 3 commands: open, read, close · checked 2026-12-24, 1 job · traps: [map](../map.md)
+rejseplanen.dk · 2 commands: run, close · checked 2026-12-24, 3 jobs, 1 of them with the present command, last text fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/rejseplan" n ".js")}' FILE`
-- **Open the search** with plain station names: `open "https://www.rejseplan.dk/web/explore/tp/overview?start=A%3D1@O%3DEsbjerg%20St.@&dest=A%3D1@O%3DAalborg%20St.@&date=20.01.2027&time=08:00&timeSel=depart"`
-  - `timeSel=arrive` = be there by that time
-  - Names as in Danish: `Aarhus H`, `Odense St.`, `København H`, `Aalborg St.` Check in the answer's address that the site found the right place
-- **Read the trips,** at once: `js TAB "Q = {}; $(cat ~/.cdp/rejseplan1.js)"`. Optional: `later: 3`, `earlier: 2` (how often to load more trips)
-- **For the trip you recommend,** click it once: platforms and minutes for each change
-- **Tell the user:** times, travel time, lines and changes, and any notices
+- **The search address:** `https://www.rejseplan.dk/web/explore/tp/overview?start=A%3D1@O%3DEsbjerg St.@&dest=A%3D1@O%3DAalborg St.@&date=20.01.2027&time=08:00&timeSel=depart`
+  - `timeSel=arrive` = be there by that time. Always give day and time
+  - Danish names: `Aarhus H`, `Odense St.`, `København H`, `CPH Lufthavn` (Copenhagen Airport), `Billund Lufthavn`. A street address: `A%3D2` instead of `A%3D1`
+- **Search and read:** `run rejseplanen.dk/plan-trip new "ADDRESS" "Q = {}"`. It lists the trips and opens the best one: platforms, changes, notices. All optional:
+  - `after: '09:00'`, `before: '13:00'` (they leave), `arriveBy: '15:00'`: also decide how much is loaded. Without them: only the trips around the time
+  - `direct: true`, `changes: 1` (at most), `minChange: 10` (extra minutes at each change; the normal list can leave out trips with longer changes), `bike: true`, `without: 'bus, flex'` (also `metro`, `ferry`, `InterCity`): the site's own filters
+  - `sort: 'duration'`, `'changes'` or `'latest'`: which trip counts as best. `details: 2` = open the 2 best, `0` = none
+- **More from the same page,** without a new search: `run rejseplanen.dk/plan-trip TAB - "Q = {trip: '08:01, 08:31'}"` (times they leave)
+- **Way back:** a new address with the names swapped, `TAB` instead of `new`
+- **No short changes wanted** (luggage, children, slow walker)? `minChange: 10` from the first search, with `details: 3`
+- **Enough:** one search with `before` or `arriveBy` reads every trip the site shows in those hours, and names the fastest, the one with fewest changes and the last one. The name the site used, platforms and notices are in the result. Don't search again to confirm.
+- **Price wanted?** The last lines hold the ready command for [check-fare.md](check-fare.md) (first `site rejseplanen.dk check-fare`)
+- **Tell the user:** times, travel time, lines, where to change and the minutes for it, notices, what must be booked, and that times are planned
 
-```js
-(async Q => { const $$ = (s, e = document) => [...e.querySelectorAll(s)], nap = ms => new Promise(r => setTimeout(r, ms)), C = "next-gen-connection-card", asked = new URLSearchParams(location.search), n = () => $$(C).length;
-for (let i = 0; i < 100 && !n(); i++) await nap(250); await nap(900); if (!n()) return "NO TRIPS SHOWN: " + document.body.innerText.replace(/\s+/g, " ").slice(0, 700);
-const vals = $$("input").map(i => i.value), day = vals.find(v => /^\d\d\/\d\d(\/\d\d)?$/.test(v)) || "", [d, m] = (asked.get("date") || "").split(".");
-if (!d || !m || !day.startsWith(d + "/" + m)) return `WRONG DAY: the site searched ${day || "now"}, the address says ${asked.get("date")}. Write the date as DD.MM.YYYY`;
-const load = async (re, times) => { for (let k = 0; k < times; k++) { const c = n(), b = $$("button").find(x => re.test(x.innerText + (x.getAttribute("aria-label") || ""))); if (!b) return; b.click(); for (let i = 0; i < 32 && n() == c; i++) await nap(250); await nap(400) } };
-await load(/Earlier trips/i, Q.earlier || 0); await load(/Later trips/i, Q.later ?? 1);
-const rows = $$(C).map(e => { const p = e.innerText.split(/\n+/).map(x => x.trim()).filter(Boolean), t = p.join(" | "), x = t.match(/From (\d\d:\d\d).*? to (\d\d:\d\d).*?takes ([^|]*)/) || [], own = p.filter(y => /^\d\d:\d\d$/.test(y)), rest = p.slice(p.findIndex(y => /^From /.test(y)) + 1), lines = rest.filter((y, i) => y != rest[i - 1] && /\w/.test(y)), dep = x[1] || own[0], arr = x[2] || own.at(-1), on = e.querySelector("next-gen-badge-date")?.innerText.trim() || day;
- return `leaves ${on} | ${dep} -> ${arr}${arr < dep ? " (+1 day)" : ""} | ${(x[3] || "").trim()} | ${lines.filter(y => !/^\d+ messages?$|^Longer stay/i.test(y)).length - 1} changes | ${lines.join(", ")}${/delay|cancel/i.test(t) ? " | DELAY OR CANCELLATION SHOWN" : ""}` });
-return `Searched: ${day} ${vals.find(v => /^\d\d:\d\d$/.test(v)) || ""} (${asked.get("timeSel") || "depart"}), ${vals[0]} -> ${vals[1]}\n${rows.length} trips, in the site's order\n` + rows.join("\n") })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [plan-trip-1.js](plan-trip-1.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/rejseplanen.dk/tasks/plan-trip-1.js > ~/.cdp/rejseplan1.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/rejseplan1.js)"`. `Q` as in the `run` line
