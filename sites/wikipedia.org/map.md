@@ -1,7 +1,7 @@
 # wikipedia.org
 
 Checked 2026-12-24 · Chrome, English edition · login: not needed for reading
-Rules: robots.txt welcomes "friendly, low-speed bots" on article pages, but not on generated pages (`/w/`, `Special:`, `/api/`). Go straight to articles, one at a time. For bulk use, take the [data dumps](https://meta.wikimedia.org/wiki/Data_dumps). Text is free to reuse with credit (CC BY-SA).
+Rules: robots.txt welcomes "friendly, low-speed bots" on article pages, but not on generated pages (`/w/`, `Special:`, `/api/`). Go straight to articles, one at a time. For bulk use, take the [data dumps](https://meta.wikimedia.org/wiki/Data_dumps). Text is free to reuse with credit (CC BY-SA). Never edit: the [AI agent policy](https://en.wikipedia.org/wiki/Wikipedia:AI_agent_policy) requires approval first, even from the user's own account.
 
 ## Pages
 
