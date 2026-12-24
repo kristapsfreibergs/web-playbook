@@ -31,3 +31,7 @@ Latvia's largest classified ads site. ss.com shows the same service. In Latvian 
 - **"Pērku" ads are buyers,** not offers. The kind `sell/` leaves them out.
 - **Houses** also hold parts of buildings, flats in houses and houses on leased land; a land area of 1 m² means none. Read the ad.
 - **Rooms for rent in shared flats** are listed with the size of the whole flat. Read the ad.
+
+## Not mapped yet
+
+Placing and changing ads, saved ads, and writing to sellers were not tried.
