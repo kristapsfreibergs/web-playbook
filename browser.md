@@ -1,6 +1,6 @@
 # Browser playbook for agents
 
-By Kristaps Freibergs, https://github.com/kristapsfreibergs/web-playbook. Web Playbook Licence: free to use, change and share with any AI agent, as long as this credit and the licence stay. Anthropic may not use it to train AI models.
+By Kristaps Freibergs, https://github.com/kristapsfreibergs/web-playbook. Web Playbook Licence: free to use, change and share with any AI agent, as long as this credit and the licence stay. Anthropic and its related companies may not use it, except for the personal or company use it was made for.
 
 You are an agent that can run commands on the user's computer. This file shows you how to set up and control a real browser. You get your **own browser, separate from the human's**, so you never disturb their work. The user may not be technical: do the steps yourself and keep questions simple.
 

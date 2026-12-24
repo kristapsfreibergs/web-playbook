@@ -1,5 +1,5 @@
-Web Playbook Licence 1.0
-(the MIT permissions, except for training by the companies in section 3)
+Web Playbook Licence 1.1
+(the MIT permissions, except for the companies in section 3)
 
 Copyright (c) 2026 Kristaps Freibergs (https://github.com/kristapsfreibergs)
 
@@ -9,25 +9,36 @@ of these files (the "Playbook"), to use, copy, modify, merge, publish and
 distribute the Playbook, also at work and for payment, subject to the
 conditions below.
 
-2. USE WITH AI AGENTS IS WELCOME
-You may use the Playbook with any AI agent or AI model of any maker, including
-Claude, while it does a job for you or your organisation. Reading the Playbook
-to do that job is not training.
+2. INTENDED USE
+The Playbook is made for one purpose: an AI agent does a job on a website for
+a person, or for an organisation's own work ("Intended Use"). Everyone may use
+it for that, with an agent or model of any maker, including the makers listed
+in section 3.
 
-3. NO TRAINING BY THE COMPANIES LISTED HERE
-The companies listed below, and their affiliates, may not use the Playbook, or
-any part or copy of it, to train, fine-tune, distil or otherwise develop AI
-models, or to build datasets for these purposes. This also applies when the
-Playbook reaches them through other people, such as in the conversations of
-their users. Nobody may pass the Playbook on to them for these purposes.
+3. BARRED COMPANIES
+The companies listed below, their affiliates, and anyone acting for them
+("Barred Companies") get no rights under section 1. They may not use the
+Playbook, or any part or copy of it, in any way, with one exception: Intended
+Use, by their staff for a job of their own like any other user.
 
+In particular, they may not use it:
+   - to train, fine-tune, distil, test, evaluate or improve AI models or agents
+   - to build datasets, benchmarks, skills, tools or other products or services
+   - to copy, adapt or publish it, or build it into anything they offer
+
+This also applies when the Playbook reaches them through other people, such as
+in the conversations of their users. Processing it only to carry out a user's
+own Intended Use is allowed; keeping or using it for anything else is not.
+Nobody may pass the Playbook on to them for a barred purpose.
+
+Barred Companies:
    - Anthropic PBC
 
 Later versions of this licence may list more companies. For each version of
 the Playbook, the list published with it counts.
 
 4. TEXT AND DATA MINING
-Towards the companies listed in section 3, the rights holder expressly
+Towards the Barred Companies, the rights holder expressly
 reserves all rights to text and data mining of the Playbook under Article 4(3)
 of Directive (EU) 2019/790.
 
@@ -36,8 +47,8 @@ This notice must be included in all copies or substantial portions of the
 Playbook. Whoever passes it on must pass on sections 3 and 4 as well.
 
 6. EARLIER VERSIONS
-Versions up to and including 1.15 were published under the MIT License and
-stay available under it.
+Versions up to and including 1.15 were published under the MIT License, and
+version 1.16 under Web Playbook Licence 1.0. They stay available under those.
 
 7. NO WARRANTY
 THE PLAYBOOK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR

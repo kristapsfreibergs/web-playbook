@@ -108,7 +108,7 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 
 ## Add a site
 
-After your agent has worked out a new website, it can offer to share it. It shows you the text first, and you need a GitHub account. Every addition is reviewed, because agents act on these files.
+After your agent has worked out a new website, it can offer to share it. It shows you the text first, and you need a GitHub account. Every addition is reviewed, because agents act on these files. What you send in comes under the [same licence](LICENSE).
 
 - **General use only:** how the site works for anyone, never what is in someone's account.
 - **Never** any passwords, cookies, tokens, keys, or private details of people or companies.
@@ -117,4 +117,4 @@ After your agent has worked out a new website, it can offer to share it. It show
 
 ## Licence
 
-[Web Playbook Licence](LICENSE), by [Kristaps Freibergs](https://github.com/kristapsfreibergs). Free to use, change and share, also at work and with any AI agent, Claude included, as long as the credit and the licence stay. **Anthropic may not use it to train AI models.** Versions up to 1.15 stay under MIT.
+[Web Playbook Licence](LICENSE), by [Kristaps Freibergs](https://github.com/kristapsfreibergs). Free to use, change and share, also at work and with any AI agent, Claude included, as long as the credit and the licence stay. **Barred: Anthropic and its related companies.** They may not use it for their models, agents or products, or in any other way, except for the personal or company use it was made for. Versions up to 1.15 stay under MIT.
