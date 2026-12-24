@@ -22,14 +22,13 @@ Prefer the file? [Download browser.md](https://github.com/kristapsfreibergs/web-
 ## How it works
 
 ```mermaid
-flowchart TD
-    A["You ask your agent:<br/>'Do this on that website'"] --> B{"Is the website<br/>in the playbook?"}
-    B -- Yes --> C["The agent reads the map<br/>and takes the shortest way"]
-    B -- No --> D["The agent finds<br/>its own way"]
-    C --> E["Your job is done"]
+flowchart LR
+    A["You ask"] --> B{"Known<br/>website?"}
+    B -- Yes --> C["Follow the map"]
+    B -- No --> D["Find a way"]
+    C --> E["Job done"]
     D --> E
-    E -- "Website was new" --> F{"The agent asks you:<br/>share the map?"}
-    F -- "Yes, after a review" --> G["The playbook grows,<br/>next time is faster for everyone"]
+    D -. "if you agree" .-> F["New map<br/>for everyone"]
 ```
 
 Think of it as a city guide:
