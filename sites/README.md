@@ -19,7 +19,7 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 | [daft.ie](daft.ie/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Ireland | find homes to rent or buy, or a room, and read the ads: bills, pets, lease, energy rating, offers |
 | [irishrail.ie](irishrail.ie/map.md) | Ireland | find trains and fares |
 | [trenitalia.com](trenitalia.com/map.md) | Italy | find trains and fares |
-| [ss.lv](ss.lv/map.md), ss.com | Latvia | find ads: cars, flats, houses, jobs and more |
+| [ss.lv](ss.lv/map.md), ss.com | Latvia | find a car, home, motorcycle, bicycle, phone, things or a job; is a price fair; compare ads; prepare your own ad |
 | [piearsta.lv](piearsta.lv/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Latvia | find a doctor with free appointments, by speciality, town and time; you book yourself |
 | [airbaltic.com](airbaltic.com/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Latvia, Lithuania, Estonia, Europe | find flights and fares, with bags, changes and refunds |
 | [ltglink.lt](ltglink.lt/map.md) | Lithuania | find trains and prices |
@@ -41,7 +41,7 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 | [amplitude.com](amplitude.com/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | anywhere | get a number, see what one user did, find what uses up the event limit |
 | [clarity.microsoft.com](clarity.microsoft.com/map.md) | anywhere | save a segment, create a funnel from pages, see where people click in vain, add something to the watchlist |
 | [discovercars.com](discovercars.com/map.md) | anywhere | find a rental car, with deposits, card rules and border fees |
-| [github.com](github.com/map.md) | anywhere | find a release's date and files, see who last changed a file, create a repo, upload files, publish a release, rename a repo, make a repo public |
+| [github.com](github.com/map.md) | anywhere | is a project alive and what may I do with it, which file to download, is my problem known, who changed a file last; create, rename or publish a repo, upload files, publish a release |
 | [gitlab.com](gitlab.com/map.md) | anywhere | list someone's merged work in a period and count the changed lines |
 | [kiwi.com](kiwi.com/map.md) | anywhere | find flights across airlines, with bags in the price |
 | [sentry.io](sentry.io/map.md) | anywhere | see what is broken right now, find one person's errors, find when it started, explain an error |
