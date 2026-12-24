@@ -1,7 +1,7 @@
 # gitlab.com
 
 Checked 2026-12-24 on public projects of gitlab.com · Chrome, signed out · login: needed for private projects
-Rules: robots.txt keeps crawlers out of `/api/`; the documented [GraphQL API](https://docs.gitlab.com/api/graphql/) is meant for use by programs, with rate limits. The terms were not fully checked. Use it only for the user's own work.
+**Terms: use the API, ask the user before opening web pages.** GitLab's [website terms](https://handbook.gitlab.com/handbook/legal/policies/website-terms-of-use/) (3.2) forbid "Using any process or device (automated or otherwise) to retrieve, index, 'data mine', 'scrape'" the website. The [GraphQL API](https://docs.gitlab.com/api/graphql/) is meant for programs and has [its own terms](https://handbook.gitlab.com/handbook/legal/api-terms/): rate limits, no bulk collection. robots.txt closes `/api/v*`, not `/api/graphql`. Use it only for the user's own work.
 
 **Self-hosted GitLab** should work the same from a tab where the user is signed in, with the company's own address (not tested yet). Never put a company address in this file.
 
