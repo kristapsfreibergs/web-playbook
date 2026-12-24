@@ -60,11 +60,11 @@ Other agents: use your own skills folder, or add a line to your instructions fil
 
 ## 3. Control
 
-Put `perl ~/.cdp/cdp.pl` (Windows: `powershell -ExecutionPolicy Bypass -File "$HOME\.cdp\cdp.ps1"`) in front of every command. `open` prints the tab ID and a numbered list of everything you can click or fill in:
+Put `perl ~/.cdp/cdp.pl` (Windows: `powershell -ExecutionPolicy Bypass -File "$HOME\.cdp\cdp.ps1"`) in front of every command. `open` prints the tab ID (32 characters, always use all of it) and a numbered list of everything you can click or fill in:
 
 ```
 $ perl ~/.cdp/cdp.pl open https://example.com/login
-tab 988B65333C7F
+tab 988B65333C7FA2D04E1B7C96F3508ADE
 Sign in  https://example.com/login
 [1] input "Email"
 [2] button "Continue"
@@ -127,6 +127,12 @@ The **map** says what is there: pages, elements, endpoints, traps. It ends with 
 
 **Is it worth mapping?** Agents already know famous sites well, so maps help most on lesser-known ones. Write down only what an agent wouldn't guess: hidden addresses, parts that load late, exact selectors, traps.
 
+**What makes a map fast and right:**
+- **Ready-made commands, not descriptions.** Put a tested `js` command in the task file that waits until the page is ready (never a fixed pause) and returns everything the task needs in one go.
+- **Say what a command does not cover,** such as "reads the first 5 pages". Otherwise the next agent stops too early.
+- **Leave out what every agent knows.** Reading it only costs time.
+- **Test it before sharing:** the same request, with and without the map. The answer must be at least as good, in fewer steps. If not, fix the map or don't share it.
+
 `sites/DOMAIN/map.md`, one per site, at most about 150 lines:
 
 ```
@@ -148,6 +154,7 @@ Terms: only if they forbid agents: the quote, the link, "ask the user first"
 # Name
 DOMAIN · number of steps · checked DATE · [map](../map.md)
 - Ask: / Do: / Check: / Stop and ask: / Fallback:
+(ready-made js commands at the end)
 ```
 
 **Effect** is the worst that can happen: `changes`, `others see it`, `spends money`, and `can't be undone` if so. Leave it empty if the task only reads; never write "safe". **Name** files verb first, in English: `publish-release`, `create-repo`. If people ask for a task in other words, add those words to its row.
