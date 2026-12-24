@@ -41,11 +41,9 @@ Recordings list, masking settings, the export API in detail.
 
 ## Tasks
 
-Open only the one you need. No effect listed? That is not a promise that it is safe: judge by what the steps do.
-
 | Task | Effect | File |
 |---|---|---|
 | Save a segment | changes, others see it | [tasks/save-segment.md](tasks/save-segment.md) |
 | Create a funnel from pages | changes, others see it | [tasks/create-funnel.md](tasks/create-funnel.md) |
-| See where people click in vain |  | [tasks/find-dead-clicks.md](tasks/find-dead-clicks.md) |
+| See where people click in vain | only looks | [tasks/find-dead-clicks.md](tasks/find-dead-clicks.md) |
 | Add something to the watchlist | changes | [tasks/add-to-watchlist.md](tasks/add-to-watchlist.md) |
