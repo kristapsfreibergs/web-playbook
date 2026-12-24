@@ -24,4 +24,4 @@ Booking, messages, wishlists, experiences, services, hosting, sorting, map view.
 
 | Task | Effect | File |
 |---|---|---|
-| Find a place to stay, or check one listing |  | [tasks/find-stay.md](tasks/find-stay.md) |
+| Find a place to stay, or check one listing | only looks | [tasks/find-stay.md](tasks/find-stay.md) |
