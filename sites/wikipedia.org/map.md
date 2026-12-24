@@ -1,47 +1,29 @@
 # wikipedia.org
 
-Checked 2026-12-24 · Chrome, English edition · login: not needed for reading
-Rules: robots.txt welcomes "friendly, low-speed bots" on article pages, but not on generated pages (`/w/`, `Special:`, `/api/`). Go straight to articles, one at a time. For bulk use, take the [data dumps](https://meta.wikimedia.org/wiki/Data_dumps). Text is free to reuse with credit (CC BY-SA). Never edit: the [AI agent policy](https://en.wikipedia.org/wiki/Wikipedia:AI_agent_policy) requires approval first, even from the user's own account.
+Checked 2026-12-24 · Chrome, signed out, English and Latvian edition · login: not needed for reading
+Rules: [robots.txt](https://en.wikipedia.org/robots.txt): "Friendly, low-speed bots are welcome viewing article pages, but not dynamically-generated pages". Closed: `/w/`, `/api/`, `Special:`, so no search results, history or API addresses. The [robot policy](https://wikitech.wikimedia.org/wiki/Robot_policy) names limits for the API, but also says "Honor every directive in our robots.txt file": use only `/wiki/NAME`, without `?`, one page at a time. Typing into the page's own search box is fine: the page itself loads the suggestions, as for any visitor. The command does it only when a title is wrong. A program that isn't a browser must name itself and a contact ([User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy)), never pose as one. Much data: [dumps](https://meta.wikimedia.org/wiki/Data_dumps). Error 429: stop, wait as long as it says. Text may be reused with credit (CC BY-SA). Never edit: the [AI agent policy](https://en.wikipedia.org/wiki/Wikipedia:AI_agent_policy) requires approval first, even from the user's own account.
 
-## Pages
+Every language has its own site and its own text: `https://LANG.wikipedia.org/wiki/TITLE` (`en`, `lv`, `de`).
 
-`LANG` = `en`, `lv`, `de` and so on: `https://LANG.wikipedia.org`
+## What you can do here
 
-| Address | What | Leads to |
+| Task | Effect | Where |
 |---|---|---|
-| `/wiki/TITLE` | article, spaces become `_` | other articles, other languages |
-| `/wiki/TITLE#SECTION` | one section (`Early_life`) | |
-| `/wiki/NAME` with several meanings | list of meanings | the right article |
-| `/w/index.php?search=TEXT` | search results (generated page, use sparingly) | articles |
-
-## Elements
-
-| Selector | What |
-|---|---|
-| `#mw-content-text p` | paragraphs; the first one over 50 characters is the introduction |
-| `table.infobox` | key facts box |
-| `.mw-heading2 h2` | sections (their `id` is the `#SECTION`) |
-| `a.interlanguage-link-target[lang=lv]` | same article in another language |
-| `#footer-info-lastmod` | last edited |
-| `.noarticletext` | present if the article doesn't exist |
-| `#disambigbox` | present if the name has several meanings |
-| `#searchInput` | search box |
+| A fact with its source, one section, a table sorted, facts box, other languages | only looks | [tasks/read-article.md](tasks/read-article.md) |
+| Who made a picture, may the user reuse it | only looks | [tasks/check-picture.md](tasks/check-picture.md) |
+| What changed in an article | only looks, not for agents | the user: "View history" on the article |
+| Edit, talk pages, accounts | others see it | the user |
 
 ## Traps
 
-- **Titles are exact:** `Riga_latvia` doesn't exist, `Riga` does. Only the first letter may be lower case.
-- **Long pages:** a big article has over 1,000 links. Read the parts you need, not the whole page.
-- **Anyone can edit it:** give the user the article link, and check important facts elsewhere.
+- **One article can contradict itself.** "Latvia" gave three areas, in the introduction, the facts box and "Geography". Name the figure, its footnote and its year.
+- **"Last edited" is the page's date, not the fact's.** How old a figure is stands beside it or in the footnote.
+- **Footnotes change the meaning,** in tables above all: Turkey's area in a list of Europe was the whole country's.
+- **A table isn't always in the order of its numbers,** and a sorted one mixes in totals ("Europe", "World") and rows without a rank.
+- **The language editions aren't translations:** other figures, other years, other sources.
+- **Medicines and illnesses:** a lower limit can stand far from the dose (under interactions, children, legal status). The command prints all warnings it recognises, whatever you search. Pass on those that can matter to the user.
+- **Anyone can edit it.** Give the article's link; for health, law or money name the source behind it too.
 
 ## Not mapped yet
 
-Editing, talk pages, page history, the mobile site.
-
-## Tasks
-
-| Task | Effect | File |
-|---|---|---|
-| Read about a topic | only looks | [tasks/read-topic.md](tasks/read-topic.md) |
-| Get the key facts | only looks | [tasks/get-key-facts.md](tasks/get-key-facts.md) |
-| Read one section | only looks | [tasks/read-one-section.md](tasks/read-one-section.md) |
-| Same article in another language | only looks | [tasks/switch-language.md](tasks/switch-language.md) |
+Page history, search results, the mobile site, maps, audio, sister projects.
