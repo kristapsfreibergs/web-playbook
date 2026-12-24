@@ -1,0 +1,5 @@
+(async () => { const nap = ms => new Promise(r => setTimeout(r, ms)), box = () => document.querySelector("#content") || document.body; for (let i = 0; i < 60 && !/\d €/.test(box().innerText); i++) await nap(250); await nap(500);
+const t = box().innerText.split(/\n+/).map(x => x.trim()).filter(Boolean); if (!t.some(x => /\d €/.test(x))) return "NO PRICES SHOWN: " + t.join(" | ").slice(0, 500);
+const out = ["Prices per ticket as shown on " + location.pathname + location.search, t.join(" | ").replace(/ \| (?=(Season )?[Tt]icket \| )/g, "\n")]; if (/season/.test(location.pathname)) return out.join("\n");
+await nap(3000); const h = "/buy/your-bank-card-is-your-ticket", r = await fetch(h), c = new DOMParser().parseFromString(await r.text(), "text/html").querySelector("#content"), l = c ? [...c.querySelectorAll("p,li")].filter(e => !e.querySelector("p,li")).map(e => e.textContent.replace(/\s+/g, " ").trim()).filter((x, i, a) => a.indexOf(x) == i && /€|60 minutes|multiple people|different cards/.test(x)) : [];
+out.push(`\nPaying by bank card, phone or watch at the gate (${h}):`, l.length ? l.join("\n") : "NOT READ, open that page"); return out.join("\n") })()
