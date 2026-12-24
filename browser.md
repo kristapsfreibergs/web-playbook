@@ -6,6 +6,8 @@ You are an agent that can run commands on the user's computer. This file shows y
 
 Tested on macOS with Chrome. Windows and Linux are not tested yet: if something fails there, tell the user plainly.
 
+**Already have your own browser** (for example, you run in the cloud)? Skip the setup in sections 1 and 2, and just use the maps and tasks in section 5. They use the command names from section 3, such as `nav`, `click`, `type` and `js`: do the same with your own browser tools. The rules in section 4 still apply.
+
 ## 1. Set up
 
 Nothing to install: the scripts at the end of this file use what the system already has (Perl on macOS and Linux, PowerShell on Windows). Save them once, with `F` set to where this file really is:
