@@ -28,8 +28,6 @@ Issues, pipelines, settings, code search.
 
 ## Tasks
 
-Open only the one you need. No effect listed? That is not a promise that it is safe: judge by what the steps do.
-
 | Task | Effect | File |
 |---|---|---|
-| List someone's merged work in a period, with changed lines ("what did they get done?") |  | [tasks/list-merged-work.md](tasks/list-merged-work.md) |
+| List someone's merged work in a period, with changed lines ("what did they get done?") | only looks | [tasks/list-merged-work.md](tasks/list-merged-work.md) |
