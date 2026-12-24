@@ -1,47 +1,33 @@
 # Find connections and prices
 
-cp.sk · 3 commands: open, read, close · checked 2026-12-24, 2 jobs · traps: [map](../map.md)
+cp.sk · 2 commands: run, close · checked 2026-12-24, 2 jobs, last fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/cpsk" n ".js")}' FILE`
-- **Open the search:** `open "https://cp.sk/en/vlakbus/spojenie/vysledky/?f=Bratislava&t=Poprad&date=15.01.2027&time=09:00"`
-  - `f` from, `t` to (Slovak names, accents not needed), date only as DD.MM.YYYY
-  - `&arr=true` = be there by that time · `&direct=true` = no changes: "Connection not found" then means there is none that day. The normal list can leave out slower direct ones
-  - `&af=true&mint=10` = at least 10 minutes for each change (5, 10, 20, 30 or 60; the walk counts as part of it)
-  - Only trains: `/en/vlak/` instead of `/en/vlakbus/`; only buses: `/en/bus/`; from a city stop: `/en/vlakbusmhd/`, with the name of the stop alone (`Zochova`); the airport is `Bratislava,,Letisko-Airport`
-- **Read the connections,** at once: `js TAB "Q = {until: '14:00'}; $(cat ~/.cdp/cpsk1.js)"`
-  - `until` = keep loading until a trip leaves at that time or later (with `arr=true`: at that time or earlier). Without it: about 9 trips. Loading stops at the next day: for the morning after, search that day
-  - Optional: `sort: 'price'` (full prices first, then partial ones, then none) or `'duration'`
-  - The site hides trips that another one beats. For the cheapest, or a change without walking, also search only trains
-- **Check the 1 to 3 best trips** on the same page, before you leave it: `js TAB "Q = {trip: '9:42, 10:42'}; $(cat ~/.cdp/cpsk1.js)"` (the times they leave)
-  - Needed when a trip has changes, "no price" or a price for a part only
-  - Fares: also for buses and dates without an online price. `base ZSSK tariff` = full train fare; the `RAILPLUS` line needs that card
-  - Delays: how often the change would have been missed. Prefer the trip that misses none, and name a later one as a backup
-- **Way back:** the same with `f` and `t` swapped: `nav TAB "…"`, then read
-- **Tell the user:** day, times, stations, carrier, changes and minutes for them, price and what it leaves out
+- **The search address:** `https://cp.sk/en/vlakbus/spojenie/vysledky/?f=Bratislava&t=Poprad&date=15.01.2027&time=09:00`
+  - `f` from, `t` to (Slovak names, no accents needed), date only as DD.MM.YYYY. Starts at `time`
+  - `&arr=true` = `time` is the latest arrival, read backwards: to leave as late as possible. It can show other trips than a search by departure
+  - `&direct=true` = only direct ones. The normal list can leave out direct ones
+  - `&af=true&mint=10` = at least 10 minutes for each change (5, 10, 20, 30 or 60; walk included)
+  - Only trains: `/en/vlak/` instead of `/en/vlakbus/`; only buses: `/en/bus/`; from a city stop: `/en/vlakbusmhd/`, with the name of the stop alone (`Zochova`); the airport is `Bratislava,,Letisko-Airport`; one of several villages: `Lipovec; Rimavská Sobota` (name; district)
+- **Search and read:** `run cp.sk/find-connections new "ADDRESS" "Q = {after: '09:00', arriveBy: '15:00', details: 2}"`. All optional:
+  - `after`, `before` (they leave), `arriveBy`: also decide how much is loaded (else about 9 trips). Loading stops at the next day: for the morning after, search that day
+  - `details: 2` = also past delays, missed changes and fares of 2 trips: fewest changes, then quickest (with `arr=true` latest), and the cheapest; with `sort` the first 2. More: up to 9
+  - `direct: true`, `changes: 1` (at most), `sort: 'price'` (full prices first) or `'duration'`, `people: 2` (adults), `day: '2027-01-15'` (checks the address), `max: 99`
+- **More from the same page,** without a new search: `run cp.sk/find-connections TAB - "Q = {trip: '9:42, 10:42'}"` (times they leave; `fares: 1` = only fares), or other options
+  - `base ZSSK tariff` = full train fare; the `RAILPLUS` line needs that card. Prefer a change never missed
+- **Way back:** `f` and `t` swapped, `TAB` instead of `new`
+- **Enough:** one search answers times, latest arrival, quickest and online prices.
+  - Only direct wanted: `&direct=true`. Direct just preferred: the normal search; if it shows none, then `&direct=true`. No short changes: `&af=true&mint=10` in every search, from the first
+  - Cheapest: all trips direct = this search is enough. Only buses: only if wanted
+  - The result ends with `NEXT`: ready commands, each with the wish it serves. Run those that fit, then stop. No `NEXT`: don't search again to confirm
+  - `TOTAL IS UNKNOWN`: a part has no fare. Never give the known part as the price
+- **Tell the user:** day, times, stations, carrier, changes and minutes for them, price and what it leaves out, a later backup, and on how many days a delay figure rests
 
-```js
-(async Q => { const $$ = (s, e = document) => [...e.querySelectorAll(s)], nap = ms => new Promise(r => setTimeout(r, ms)), T = e => (e?.innerText || e?.textContent || "").replace(/\s+/g, " ").trim(), BOX = ".box.connection:not(.detail)", n = () => $$(BOX).length, ask = new URL(performance.getEntriesByType("navigation")[0].name).searchParams, arr = ask.get("arr") == "true", low = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-for (let i = 0; i < 60 && !n() && !$$("#errorModalContent").length; i++) await nap(250);
-const field = k => document.querySelector(`input[name="${k}"]`)?.value || "", used = `${field("From")} -> ${field("To")}, ${field("Date")} ${field("Time")}`, day = ask.get("date") || "", f = day.match(/^(\d\d?)\.(\d\d?)\.\d{4}$/), D = f ? `${+f[1]}.${+f[2]}.` : "";
-if (!n()) return `NO CONNECTIONS SHOWN. The site says: ${T(document.querySelector("#errorModalContent")) || "nothing"} ${$$(".label-error").map(T).filter(Boolean).join(" ")}\nThe form shows: ${used}; the address asked for: ${ask.get("f")} -> ${ask.get("t")}, ${day || "NO DAY"}`;
-const start = b => T(b.querySelector("h2")).match(/\d+:\d\d/)?.[0].padStart(5, "0") || "", dayOf = b => T(b.querySelector("h2 .date-after")), done = () => { const b = $$(BOX), x = arr ? b[0] : b.at(-1); return !dayOf(x).startsWith(D) || (Q.until && (arr ? start(x) <= Q.until : start(x) >= Q.until)) };
-if (Q.trip) { const out = [], num = i => { const x = T(i?.querySelector(".time")).match(/(\d+):(\d\d)/); return x ? x[1] * 60 + +x[2] : NaN }, sum = v => v.length ? `known for ${v.length} days, 5+ min late on ${v.filter(x => x > 4).length}, worst ${Math.max(...v)} min` : "no data";
-for (const want of Q.trip.split(",").map(x => x.trim().padStart(5, "0"))) { const bs = $$(BOX).filter(b => start(b) == want).slice(0, 2); if (!bs.length) out.push(`NO TRIP LEAVES AT ${want} in the list on the page`);
-for (const b of bs) { out.push(`Trip ${want}, ${T(b.querySelector(".total strong"))}. Delays are from the last 14 days`); const L = $$(".outside-of-popup", b).filter(l => l.querySelector("h3")); for (const [k, l] of L.entries()) { const name = T(l.querySelector("h3")), a = l.querySelector("a.delay-bubble"); if (!a) { out.push(`   ${name}: the site has no delay data`); continue } a.click(); let t; for (let i = 0; i < 40 && !(t = $$(".popup").find(p => p.querySelector(".history_position__table") && T(p).includes(name))); i++) await nap(250); if (!t) { out.push(`   ${name}: THE DELAY WINDOW DID NOT OPEN`); continue }
- const tr = $$("tr", t).map(x => $$("td", x).map(T)), col = i => tr.slice(2).map(x => parseInt(x[i])).filter(x => !isNaN(x)), late = col(2); let note = ""; if (L[k + 1]) { const w = +(T(L[k + 1].querySelector(".walk")).match(/(\d+) min/)?.[1] || 0), free = (num($$(".stations .item", L[k + 1])[0]) - num($$(".stations .item", l).at(-1)) + 1440) % 1440 - w; if (late.length) note = ` | next change MISSED on ${late.filter(x => x > free).length} of ${late.length} days, if the next one leaves on time` }
- out.push(`   ${name}: leaving ${tr[0][1]}: ${sum(col(1))} | arriving ${tr[0][2]}: ${sum(late)}${note}`); t.querySelector(".popup-close")?.click(); await nap(900) }
- const D2 = () => $$(".box.connection.detail").find(x => x.id == b.id); if (!D2()) $$("a", b).find(x => /Connection details/i.test(T(x)))?.click(); for (let i = 0; i < 40 && !D2(); i++) await nap(250); await nap(500); const pr = T(b.querySelector(".price-value")), fares = D2() ? $$(".result-connection-fare__item", D2()).map(x => "\n      " + x.textContent.replace(/\s+/g, " ").trim()).join("") : " DETAILS DID NOT OPEN";
- out.push(`   Online price now: ${/\d/.test(pr) ? pr + (/partial/i.test(T(b.querySelector(".price-label"))) ? " for a part only" : "") : "none"} | fares listed in the details, one adult: ${fares || "none"}`) } } return out.join("\n") }
-let stop = ""; for (let k = 0; k < (Q.more ?? (Q.until ? 10 : 2)) && !done(); k++) { const c = n(), b = $$("a, button").filter(x => (arr ? /Earlier connections/i : /Later connections/i).test(T(x))).at(arr ? 0 : -1); if (!b) { stop = "no button for more"; break } b.click(); for (let i = 0; i < 40 && n() == c; i++) await nap(250); if (n() == c) { stop = "THE SITE LOADED NO MORE"; break } await nap(600) }
-const priced = () => $$(BOX).filter(b => /\d/.test(T(b.querySelector(".price-value")))).length; for (let i = 0, same = 0, was = -1; i < 40 && same < 10 && priced() < n(); i++) { await nap(250); same = priced() == was ? same + 1 : 0; was = priced() }
-const min = x => { const h = x.match(/(\d+) h/), k = x.match(/(\d+) min/); return (h ? h[1] * 60 : 0) + (k ? +k[1] : 0) }, rows = $$(BOX).map(b => { let last = null; const p = T(b.querySelector(".price-value")), part = /partial/i.test(T(b.querySelector(".price-label"))), legs = $$(".outside-of-popup", b).filter(l => l.querySelector("h3")).map(l => { const st = $$(".stations .item", l), at = i => { const p = T(i?.querySelector("[title*=platform]")); return `${T(i?.querySelector(".time"))} ${T(i?.querySelector(".name"))}${p ? " (platform " + p + ")" : ""}` }, late = T(l.querySelector(".delay-bubble")), walk = T(l.querySelector(".walk")).match(/\d+ min/);
- const tm = i => { const x = T(i?.querySelector(".time")).match(/(\d+):(\d\d)/); return x ? x[1] * 60 + +x[2] : NaN }, gap = (tm(st[0]) - last + 1440) % 1440, last0 = last, spare = gap - (walk ? parseInt(walk[0]) : 0), change = last == null ? "" : `change ${gap} min${walk ? ", of it walk " + walk[0] : ""}${spare < 6 ? ` (SHORT: ${spare} min to spare)` : ""}: `; last = tm(st.at(-1));
- return `${change}${T(l.querySelector("h3"))} (${T(l.querySelector(".owner")).replace("Železničná spoločnosť Slovensko, a.s.", "ZSSK")}) ${at(st[0])} -> ${at(st.at(-1))}${late && !/on time/i.test(late) ? " [" + late.toUpperCase() + "]" : ""}${last0 != null && $$(".stations [title*='not wait']", l).length ? " [DOESN'T WAIT FOR LATE TRAINS]" : ""}${l.querySelector("[title*='compulsory reservation'].fcext") ? " [seat reservation required]" : ""}${/Traffic restrictions/i.test(T(l)) ? " [TRAFFIC RESTRICTIONS]" : ""}${part && !l.querySelector(".line-title__sellable") ? " [NOT IN THE PRICE]" : ""}` });
- return { date: dayOf(b), total: T(b.querySelector(".total strong")), price: /\d/.test(p) ? p + (part ? " FOR A PART ONLY" : "") : "no price", part, n: parseFloat(p.replace(",", ".").replace(/[^\d.]/g, "")) || Infinity, legs } });
-const list = Q.sort == "price" ? [...rows].sort((a, b) => a.part - b.part || a.n - b.n) : Q.sort == "duration" ? [...rows].sort((a, b) => min(a.total) - min(b.total)) : rows, warn = [];
-if (!f) warn.push(`NO GOOD DAY IN THE ADDRESS (${day || "none"}): write date=DD.MM.YYYY`); else if (!field("Date").startsWith(D)) warn.push(`WRONG DAY: asked ${day}, the site used ${field("Date")}`); else if (rows.some(r => !r.date.startsWith(D))) warn.push(`SOME ARE ON ANOTHER DAY than ${D}: read the day in each line`);
-for (const [k, v] of [["f", "From"], ["t", "To"]]) if (low(ask.get(k)) != low(field(v).split(";")[0])) warn.push(`PLACE CHANGED: asked "${ask.get(k)}", the site used "${field(v)}"`);
-const ahead = f ? (new Date(day.split(".")[2], f[2] - 1, f[1]) - new Date()) / 864e5 : 0; if (ahead > 28 && !rows.some(r => r.n < Infinity && r.legs.every(x => /ZSSK/.test(x))) && rows.some(r => /ZSSK/.test(r.legs))) warn.push("NO ONLINE TRAIN PRICES YET: too far ahead. Q = {trip: ...} shows the listed fares");
-return `Searched: ${used} (${arr ? "arrive by" : "leave after"}${ask.get("direct") == "true" ? ", direct only" : ""}), ${document.title.split("•")[2]?.trim()}\n${warn.map(w => "! " + w + "\n").join("")}${rows.length} connections read${stop ? " (" + stop + ")" : ", there can be more " + (arr ? "earlier" : "later")}. Price: one adult aged 26-59; "no price" = not sold here or not yet, never free; Q = {trip: ...} may show the listed fare\n` + list.slice(0, Q.show || 40).map(r => `${r.date} | ${r.total} | ${r.legs.length - 1} changes | ${r.price}\n   ${r.legs.join("\n   ")}`).join("\n") })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [find-connections-1.js](find-connections-1.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/cp.sk/tasks/find-connections-1.js > ~/.cdp/cpsk1.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/cpsk1.js)"`. `Q` as in the `run` line
