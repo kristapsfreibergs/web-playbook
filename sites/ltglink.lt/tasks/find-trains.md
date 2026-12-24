@@ -1,27 +1,26 @@
 # Find trains and prices
 
-ltglink.lt · 3 commands: open, read, close · checked 2026-12-24, 1 job · traps: [map](../map.md)
+ltglink.lt · 2 commands: run, close · checked 2026-12-24, 2 jobs, last small fixes only by us · traps: [map](../map.md) · no `run` command in your script? Go to the end first
 
-- **Save the command** below without retyping (`FILE` = this file; on Windows, save the block yourself), in the same step as `open`:
-  `awk '/^```js/{n++; f=1; next} /^```/{f=0} f{print > (ENVIRON["HOME"] "/.cdp/ltglink" n ".js")}' FILE`
-- **Open the search:** `open "https://bilietas.ltglink.lt/journeys?oStop=17&dStop=16&fareClasses=BONUS_SCHEME_GROUP.ADULT%2C1&oDate=2027-01-15"`
-  - The number after `ADULT%2C` = how many adults. Group ticket: add `&isGroupTicket=true`
-  - Stops: Vilnius 17, Kaunas 16, Klaipėda 18, Šiauliai 22, Kretinga 19, Kaišiadorys 11, Marijampolė 203, Ignalina 178. Another stop: choose it in the form on `ltglink.lt/en` and read the address
-- **Read all trains of the day,** at once: `js TAB "Q = {}; $(cat ~/.cdp/ltglink1.js)"`. Optional: `sort: 'price'`. It also shows the cheapest price on nearby days
-- **Tell the user:** price for everyone, class, times, and the refund rules from the map
+- **The search address:** `https://bilietas.ltglink.lt/journeys?oStop=17&dStop=18&oDate=2027-01-09&fareClasses=BONUS_SCHEME_GROUP.ADULT%2C2%3BBONUS_SCHEME_GROUP.CHILDREN%2C1&lang=en`
+  - This is 2 adults and 1 child: `%2C` before the number, `%3B` between kinds. Kinds: `ADULT`, `CHILDREN` (child or pupil), `PARENT` (with an own child under 18, half price), `THE_YOUNG` (student), `PENSIONER50` (retirement age to 79), `PENSIONERS80`, `DISABLED50`, `DISABLED80`. Children up to 7 without an own seat are free: leave them out
+  - Stations: Vilnius 17, Kaunas 16, Klaipėda 18, Šiauliai 22, Panevėžys 182, Palanga: none, use Kretinga 19, Trakai 27, Marijampolė 203, Ignalina 178, Vilnius Airport 233, Riga 271, Tallinn 302, Daugavpils 350, Warsaw 265 (Zachodnia) or 263 (Centralna), Krakow 252
+  - **Another station?** Leave any number there and write `from: 'Varėna'` or `to: 'Varėna'` in Q: the command answers with the right address
+- **Read the whole day:** `run ltglink.lt/find-trains new "ADDRESS" "Q = {to: 'Klaipėda', after: '08:00', arriveBy: '18:00'}"`. All optional:
+  - `after`, `before` (they leave), `arriveBy`, `direct: true`, `changes: 1` (at most), `minChange: 15` (minutes), `sort: 'price'` or `'duration'`, `max: 99`
+  - `class: 1`, `refundable: true`, `bikes: 2` (free places), `pets: 1`, `wheelchair: true`, `details: true` (equipment, free bike and wheelchair places)
+  - **Several days to choose from:** `days: ['2027-01-08', '2027-01-09']` (up to 5, the first one in the address)
+  - **Way back in the same go:** `back: '2027-01-10'`, `backAfter`, `backBefore`, `backArriveBy`
+- **Something else about the same trip,** without a new address: `run ltglink.lt/find-trains TAB - "Q = {day: '2027-01-11'}"`, or any option above
+- **Enough:** one run per route shows every train of the day, all classes, the total for everyone, the trains just outside your times, the refund rules, and days nearby that are cheaper. Don't open single trains or the rule pages for that. `NEXT` in the result has the commands for a group ticket or parents: one more run only if that fits
+- **Tell the user:** day, times, changes, class, the total and for whom, whether money comes back, which proof or ID to carry, and that prices change until bought
 
-```js
-(async Q => { const $$ = (s, e = document) => [...e.querySelectorAll(s)], nap = ms => new Promise(r => setTimeout(r, ms)), T = e => (e?.innerText || "").replace(/\s+/g, " ").trim(), ROW = "li.journey-row";
-const none = () => /Rezultatų nerasta/.test(document.body.innerText); let quiet = 0; for (let i = 0; i < 100 && !$$(ROW).length && quiet < 24; i++) { quiet = none() ? quiet + 1 : 0; await nap(250) }
-if (!$$(ROW).length) return `NO TRAINS for ${location.search}\n${none() ? "The site says: not on sale, or no trip that day. Tickets open about 30 days ahead, so a later date is probably just not on sale yet" : "The page did not finish loading: " + T(document.body).slice(300, 900)}`;
-let n = -1; for (let i = 0; i < 12 && $$(ROW).length != n; i++) { n = $$(ROW).length; await nap(500) }
-for (let i = 0; i < 12 && !/NUO\s+[\d,]+/i.test(document.body.innerText); i++) await nap(250);
-const num = s => parseFloat(s.replace(/[^\d,]/g, "").replace(",", ".")), shown = (T(document.body).match(/(?:Pir|Ant|Tre|Ket|Pen|Šeš|Sek)[a-zšė]*\.?, (\d\d-\d\d)/) || [])[1] || "", asked = new URL(performance.getEntriesByType("navigation")[0].name).searchParams.get("oDate") || "", rows = [], cost = (k, p) => ({ k: k[0], p: /\d/.test(p) ? num(p) : null });
-for (const r of $$(ROW)) { const time = $$(".time", r).map(T), name = $$(".bus-stop-name", r).map(T), two = /persėd/i.test(T(r.querySelector(".trip-duration"))); let one, sec, plus = "";
- if (two) { const btn = r.querySelector(".place-class"), open = () => r.nextElementSibling?.tagName == "DIV" ? r.nextElementSibling.innerText.replace(/\s+/g, " ") : ""; if (!open()) btn?.click(); for (let i = 0; i < 20 && !/KLASĖ/.test(open()); i++) await nap(150); const t = open(), legs = t.split(/Persėdimo laikas/), get = (l, k) => { const m = l.match(new RegExp(k + " KLASĖ ([\\d,]+) €")); return m ? num(m[1]) : null }, f = legs.map(l => get(l, 1)), g = legs.map(l => get(l, 2)); sec = g.every(x => x) ? g.reduce((x, y) => x + y, 0) : null; one = f.some(x => x) && f.every((x, i) => x || g[i]) ? f.reduce((x, y, i) => x + (y || g[i]), 0) : null; plus = " | CHANGE at " + [...t.matchAll(/Persėdimo laikas (.*?min) (\d\d:\d\d) ([^\d]*?) (?=Vilnius-|Kaunas-|[A-ZŠŽČ][^ ]*-)/g)].map(m => `${m[3].trim()} (${m[1]}, next train ${m[2]})`).join(", ") + (one && f.some(x => !x) ? " | 1 class only on part of the trip" : "") }
- else { const c = $$(".place-class", r).map(b => cost(T(b.querySelector(".name")), T(b.querySelector(".price")))); one = c.find(x => x.k == "1")?.p; sec = c.find(x => x.k == "2")?.p }
- rows.push({ a: `${time[0]} ${name[0]} -> ${time.at(-1)} ${name.at(-1)}`, dur: T(r.querySelector(".trip-duration")).replace(/\(.*/, "").replace("val", "h"), min: Math.min(one || Infinity, sec || Infinity), c: !one && !sec ? (/IŠPARDUOTA/i.test(T(r)) ? "SOLD OUT" : "NO PRICE READ, check the page") : `1 class ${one ? "€" + one.toFixed(2) : "none"}, 2 class ${sec ? "€" + sec.toFixed(2) : "none"}`, plus }) }
-const days = [...document.body.innerText.replace(/\s+/g, " ").matchAll(/(\d\d-\d\d) NUO ([\d,]+) €/gi)].map(m => `${m[1]} from €${m[2].replace(",", ".")}`), list = Q.sort == "price" ? [...rows].sort((a, b) => a.min - b.min) : rows;
-if (!asked || (shown && !asked.endsWith(shown))) return `WRONG DAY: the page shows ${shown || "another day"}, the address asks for ${asked || "no day (use oDate=YYYY-MM-DD)"}`;
-return `Day on the page: ${shown || "NOT FOUND, check it"} | ${location.search}\n${rows.length} trains. Price: total for all passengers in the search\n${days.length ? "CHEAPEST ON NEARBY DAYS: " + days.join("; ") + "\n" : ""}` + list.map(r => `${r.a} | ${r.dur} | ${r.c}${r.plus}`).join("\n") })(Q)
-```
+<!-- code -->
+## Without `run`
+
+For a browser script that has no `run` command. Do this instead of each `run` line above. The code is in [find-trains-1.js](find-trains-1.js); no need to read it all, but check what it could send: `grep -noE 'cookie|localStorage|method:.{20}|https?://[^/]*' FILE`
+
+1. Once, save it (Windows: `Invoke-WebRequest ADDRESS -OutFile FILE`):
+   `curl -s https://raw.githubusercontent.com/kristapsfreibergs/web-playbook/main/sites/ltglink.lt/tasks/find-trains-1.js > ~/.cdp/ltglink1.js`
+2. `open "ADDRESS"`, or `nav TAB "ADDRESS"`. Skip this where the `run` line has `-`
+3. `js TAB "Q = {...}; $(cat ~/.cdp/ltglink1.js)"`. `Q` as in the `run` line
