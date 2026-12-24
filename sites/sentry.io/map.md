@@ -37,11 +37,9 @@ Performance, replays, alerts, settings.
 
 ## Tasks
 
-Open only the one you need. No effect listed? That is not a promise that it is safe: judge by what the steps do.
-
 | Task | Effect | File |
 |---|---|---|
-| What is broken right now? |  | [tasks/find-what-is-broken.md](tasks/find-what-is-broken.md) |
-| Find one person's errors |  | [tasks/find-persons-errors.md](tasks/find-persons-errors.md) |
-| When did it start? |  | [tasks/find-when-it-started.md](tasks/find-when-it-started.md) |
-| What an error means |  | [tasks/explain-an-error.md](tasks/explain-an-error.md) |
+| What is broken right now? | only looks | [tasks/find-what-is-broken.md](tasks/find-what-is-broken.md) |
+| Find one person's errors | only looks | [tasks/find-persons-errors.md](tasks/find-persons-errors.md) |
+| When did it start? | only looks | [tasks/find-when-it-started.md](tasks/find-when-it-started.md) |
+| What an error means | only looks | [tasks/explain-an-error.md](tasks/explain-an-error.md) |
