@@ -20,6 +20,7 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 | [irishrail.ie](irishrail.ie/map.md) | Ireland | find trains and fares |
 | [trenitalia.com](trenitalia.com/map.md) | Italy | find trains and fares |
 | [ss.lv](ss.lv/map.md), ss.com | Latvia | find a car, home, motorcycle, bicycle, phone, things or a job; is a price fair; compare ads; prepare your own ad |
+| [cv.lv](cv.lv/map.md) | Latvia | find a job by hours, pay, place and languages; compare jobs; what a job pays; prepare an application on your computer |
 | [piearsta.lv](piearsta.lv/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Latvia | find a doctor with free appointments, by speciality, town and time; you book yourself |
 | [saraksti.lv](saraksti.lv/map.md), rigassatiksme.lv | Latvia (Riga) | next departures live, nearest stop, where is my bus, trips with changes, last ride home, detours, tickets. Rules for live data are unclear: your agent tells you first |
 | [rigassatiksme.lv](rigassatiksme.lv/map.md) | Latvia (Riga) | ticket prices and rules, luggage, bicycles, dogs; departures and trips: saraksti.lv |
