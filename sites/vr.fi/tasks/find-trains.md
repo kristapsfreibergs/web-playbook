@@ -10,6 +10,7 @@ vr.fi · 2 commands: run, close · checked 2026-12-24, 1 job, last small fixes o
   - `after: '15:00'`, `before: '20:00'` (leaves by), `arriveBy: '22:00'` (same day), `direct: true`, `changes: 1` (at most), `sort: 'price'` or `'time'`
   - `cabin: true` (night trains: also the price with a sleeping cabin), `week: true` (cheapest price of each day that week)
   - Another question about the same trains? `run vr.fi/find-trains TAB - "Q = {...}"`: no new search
+- **Children in a night train, or a car?** Use task night-trains: several days, there and back, in one run
 - **Return trip:** a second search with the names swapped. Add the two prices.
 - **Enough:** one search shows every train the site offers that day, with cheapest, ties, fastest, arrival after midnight, and the rules for changing and cancelling. Don't search again to confirm or open the ticket pages.
 - **Tell the user:** times, changes, train, price for everyone, and what changing or cancelling costs
