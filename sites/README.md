@@ -21,6 +21,8 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 | [trenitalia.com](trenitalia.com/map.md) | Italy | find trains and fares |
 | [ss.lv](ss.lv/map.md), ss.com | Latvia | find a car, home, motorcycle, bicycle, phone, things or a job; is a price fair; compare ads; prepare your own ad |
 | [piearsta.lv](piearsta.lv/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Latvia | find a doctor with free appointments, by speciality, town and time; you book yourself |
+| [saraksti.lv](saraksti.lv/map.md), rigassatiksme.lv | Latvia (Riga) | next departures live, nearest stop, where is my bus, trips with changes, last ride home, detours, tickets. Rules for live data are unclear: your agent tells you first |
+| [rigassatiksme.lv](rigassatiksme.lv/map.md) | Latvia (Riga) | ticket prices and rules, luggage, bicycles, dogs; departures and trips: saraksti.lv |
 | [airbaltic.com](airbaltic.com/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Latvia, Lithuania, Estonia, Europe | find flights and fares, with bags, changes and refunds |
 | [ltglink.lt](ltglink.lt/map.md) | Lithuania | find trains and prices |
 | [mobiliteit.lu](mobiliteit.lu/map.md) | Luxembourg, to Trier and nearby | plan a trip by train, tram or bus, with platforms and changes; check disruptions |
