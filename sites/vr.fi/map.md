@@ -1,6 +1,6 @@
 # vr.fi
 
-Checked 2026-12-24 · Chrome, signed out · login: not needed to search
+Checked 2026-12-25 · Chrome, signed out · login: not needed to search
 Rules: robots.txt allows the pages but closes `/api/`: never call an address there yourself. The page itself loads stations, trains and prices from `/api/trpc/`, as for any visitor; our command only presses its buttons and reads what it shows. The [terms](https://www.vr.fi/en/terms-and-conditions) say nothing about automated use. One search at a time.
 
 Finnish trains. **Never buy or type passenger details:** the user does that.
@@ -10,6 +10,7 @@ Finnish trains. **Never buy or type passenger details:** the user does that.
 | Task | Effect | Where |
 |---|---|---|
 | Find trains and prices | only looks | [tasks/find-trains.md](tasks/find-trains.md) |
+| **Night trains for a family:** cabins, seats, totals there and back. **Car on the train: yes,** with `car: {...}` | only looks | [tasks/night-trains.md](tasks/night-trains.md) |
 | Disruptions | only looks | `/en/on-track/disruptions` |
 | Multi and season tickets | only looks | `/en/train-tickets/multi-ticket`, `/en/train-tickets/season-ticket` |
 | Change or cancel a ticket | **changes the booking** | the user, signed in |
@@ -27,8 +28,8 @@ Pages under `https://www.vr.fi/en/`. * = partly collapsed: read with `js TAB "do
 | Bicycles | `facilities-and-services/bikes-on-trains`* |
 | Pets | `facilities-and-services/pets`* |
 | Travelling with children | `facilities-and-services/travelling-with-children`* |
-| Night train cabins | `night-trains/sleeper-cars`* |
-| Car on the train | `carcarrier`* |
+| Night train cabins | task night-trains; `night-trains/sleeper-cars`* |
+| Car on the train | task night-trains; `carcarrier`* |
 | Helsinki Airport by train | `railway-stations-and-routes/get-to-the-airport-by-train`* |
 | Disabled passengers: assistance, wheelchairs | `facilities-and-services/accessible-train-travel`*; companion: `train-tickets/assistents-ticket` |
 | Travel classes, seats | `facilities-and-services/travel-classes`* |
@@ -56,4 +57,4 @@ Read 2026-12-24; the command prints the first two.
 
 ## Not mapped yet
 
-Where to change trains, seats, bicycles, pets, cars on trains, first class, and the pages for disruptions, multi and season tickets.
+Where to change trains, seats, bicycles, pets, motorcycles on trains, first class, and the pages for disruptions, multi and season tickets.
