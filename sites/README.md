@@ -12,7 +12,9 @@ Each website is a folder: one map, and one small file per task. The agent opens 
 | [rejseplanen.dk](rejseplanen.dk/map.md), rejseplan.dk | Denmark | plan a trip by train, bus, metro or ferry, and work out the fare |
 | [tpilet.ee](tpilet.ee/map.md) | Estonia, to Latvia, Lithuania and nearby | find buses and prices |
 | [dashboard.elering.ee](dashboard.elering.ee/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Latvia, Estonia, Lithuania, Finland | find the cheapest hours for electricity today and tomorrow (Nord Pool prices) |
-| [vr.fi](vr.fi/map.md) | Finland | find trains and prices |
+| [vr.fi](vr.fi/map.md) | Finland | find trains and prices; night trains for a family: cabins, seats, your car on the train, total there and back |
+| [tallink.com](tallink.com/map.md) | Estonia - Finland | find ferries Tallinn - Helsinki: times for cars at the gate, latest that fits, change and cancel rules; you book yourself |
+| [eckeroline.com](eckeroline.com/map.md) | Estonia - Finland | the same for Eckerö Line, with holiday exceptions; you book yourself |
 | [service-public.gouv.fr](service-public.gouv.fr/map.md) | France | read guides to paperwork, find public offices and their opening hours |
 | [arbeitsagentur.de](arbeitsagentur.de/map.md) (**its terms or robots.txt shut out automated tools:** your agent asks you first) | Germany | find jobs and apprenticeships, read the ads |
 | [bkk.hu](bkk.hu/map.md) | Hungary (Budapest) | plan a trip by public transport, with ticket prices |
